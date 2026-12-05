@@ -1,136 +1,67 @@
-{{- /* Recursive partial: renders one folder as a card.
-       Parameters (dict):
-         name   - display name of this directory
-         prefix - path relative to content/post/, with trailing slash (e.g. "实践/计算机/")
-         pages  - all post pages whose .File.Dir starts with post/<prefix>
-         depth  - nesting level (0 = top-level always-open, >=1 = collapsible)
-*/ -}}
-{{- $name   := .name -}}
 {{- $prefix := .prefix -}}
-{{- $pages  := .pages -}}
-{{- $depth  := default 0 .depth -}}
-{{- $postPrefix := print "post/" $prefix -}}
-
-{{- /* 1. Direct articles: pages whose normalized .File.Dir equals $postPrefix */ -}}
+{{- $isNested := .nested -}}
 {{- $direct := slice -}}
-{{- range $pages -}}
-    {{- if eq (replace .File.Dir "\\" "/") $postPrefix -}}
+{{- $children := slice -}}
+{{- range .pages -}}
+    {{- if $prefix -}}
+        {{- $relative := strings.TrimPrefix $prefix (replace .File.Dir "\\" "/") -}}
+        {{- if $relative -}}
+            {{- $child := index (split $relative "/") 0 -}}
+            {{- if not (in $children $child) -}}
+                {{- $children = $children | append $child -}}
+            {{- end -}}
+        {{- else -}}
+            {{- $direct = $direct | append . -}}
+        {{- end -}}
+    {{- else -}}
         {{- $direct = $direct | append . -}}
     {{- end -}}
 {{- end -}}
+{{- $count := len .pages -}}
 
-{{- /* 2. Subdirectory pages: pages deeper than this directory */ -}}
-{{- $subPages := slice -}}
-{{- range $pages -}}
-    {{- $normDir := replace .File.Dir "\\" "/" -}}
-    {{- if and (strings.HasPrefix $normDir $postPrefix) (ne $normDir $postPrefix) -}}
-        {{- $subPages = $subPages | append . -}}
-    {{- end -}}
-{{- end -}}
-
-{{- /* 3. Immediate child directory names (deduplicated) */ -}}
-{{- $children := slice -}}
-{{- range $subPages -}}
-    {{- $rel := strings.TrimPrefix $postPrefix (replace .File.Dir "\\" "/") -}}
-    {{- $first := index (strings.Split $rel "/") 0 -}}
-    {{- if and (ne $first "") (not (in $children $first)) -}}
-        {{- $children = $children | append $first -}}
-    {{- end -}}
-{{- end -}}
-
-{{- /* 4. Total count */ -}}
-{{- $total := add (len $direct) (len $subPages) -}}
-{{- $isCollapsible := ge $depth 1 -}}
-
-{{- /* 5. Render: collapsible <details> for nested, plain <div> for top-level */ -}}
-{{- if $isCollapsible -}}
-    <details class="archives-card archives-card-collapsible">
+{{- if $isNested }}
+    <details class="archives-folder">
         <summary class="archives-card-header">
-            <span class="archives-card-chevron">{{ partial "helper/icon" "chevron-right" }}</span>
-            <h3 class="archives-card-title">{{ $name }}</h3>
-            <span class="archives-card-count">{{ $total }}</span>
+            <span class="archives-folder-chevron" aria-hidden="true">{{ partial "helper/icon" "chevron-right" }}</span>
+            <span class="archives-folder-title">{{ .name }}</span>
+            <span class="archives-count">{{ $count }}<span class="archives-count-label"> {{ cond (eq $count 1) .labels.article .labels.articles }}</span></span>
         </summary>
+{{- else }}
+    <section class="archives-card">
+        <header class="archives-card-header">
+            <span class="archives-card-icon" aria-hidden="true">{{ partial "helper/icon" "archives" }}</span>
+            <h2>{{ .name }}</h2>
+            <span class="archives-count">{{ $count }} {{ cond (eq $count 1) .labels.article .labels.articles }}</span>
+        </header>
+{{- end }}
         <div class="archives-card-body">
-            {{- if gt (len $children) 0 -}}
-                <div class="archives-card-subgrid">
-                    {{- range sort $children -}}
-                        {{- $childName := . -}}
-                        {{- $childPrefix := print $prefix $childName "/" -}}
-                        {{- $childPostPrefix := print "post/" $childPrefix -}}
-                        {{- $childPages := slice -}}
-                        {{- range $subPages -}}
-                            {{- if strings.HasPrefix (replace .File.Dir "\\" "/") $childPostPrefix -}}
-                                {{- $childPages = $childPages | append . -}}
-                            {{- end -}}
-                        {{- end -}}
-                        {{- partial "archives/card-folder.html" (dict
-                            "name"   $childName
-                            "prefix" $childPrefix
-                            "pages"  $childPages
-                            "depth"  (add $depth 1)
-                        ) -}}
+            {{- range sort $children -}}
+                {{- $child := . -}}
+                {{- $childPrefix := print $prefix $child "/" -}}
+                {{- $childPages := slice -}}
+                {{- range $.pages -}}
+                    {{- if strings.HasPrefix (replace .File.Dir "\\" "/") $childPrefix -}}
+                        {{- $childPages = $childPages | append . -}}
                     {{- end -}}
-                </div>
+                {{- end -}}
+                {{- partial "archives/card-folder.html" (dict "name" $child "prefix" $childPrefix "pages" $childPages "nested" true "labels" $.labels) -}}
             {{- end -}}
-            {{- if gt (len $direct) 0 -}}
-                <ul class="archives-card-posts">
-                    {{- range $direct -}}
-                        <li class="archives-card-post">
-                            <a href="{{ .RelPermalink }}" class="archives-card-post-link">
-                                <span class="archives-card-post-title">{{ .Title }}</span>
-                                <time datetime='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}' class="archives-card-post-date">
-                                    {{- .Date | time.Format (default "Jan 02, 2006" .Site.Params.dateFormat.published) -}}
-                                </time>
+            {{- with $direct }}
+                <ul class="archives-posts">
+                    {{- range . }}
+                        <li>
+                            <a href="{{ .RelPermalink }}" class="archives-post-link">
+                                <span class="archives-post-icon" aria-hidden="true">{{ partial "helper/icon" "article" }}</span>
+                                <span class="archives-post-title">{{ .Title }}</span>
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
                             </a>
                         </li>
-                    {{- end -}}
+                    {{- end }}
                 </ul>
-            {{- end -}}
+            {{- end }}
         </div>
+{{- if $isNested }}
     </details>
-{{- else -}}
-    <div class="archives-card">
-        <div class="archives-card-header">
-            <h3 class="archives-card-title">{{ $name }}</h3>
-            <span class="archives-card-count">{{ $total }}</span>
-        </div>
-        <div class="archives-card-body">
-            {{- if gt (len $children) 0 -}}
-                <div class="archives-card-subgrid">
-                    {{- range sort $children -}}
-                        {{- $childName := . -}}
-                        {{- $childPrefix := print $prefix $childName "/" -}}
-                        {{- $childPostPrefix := print "post/" $childPrefix -}}
-                        {{- $childPages := slice -}}
-                        {{- range $subPages -}}
-                            {{- if strings.HasPrefix (replace .File.Dir "\\" "/") $childPostPrefix -}}
-                                {{- $childPages = $childPages | append . -}}
-                            {{- end -}}
-                        {{- end -}}
-                        {{- partial "archives/card-folder.html" (dict
-                            "name"   $childName
-                            "prefix" $childPrefix
-                            "pages"  $childPages
-                            "depth"  (add $depth 1)
-                        ) -}}
-                    {{- end -}}
-                </div>
-            {{- end -}}
-            {{- if gt (len $direct) 0 -}}
-                <ul class="archives-card-posts">
-                    {{- range $direct -}}
-                        <li class="archives-card-post">
-                            <a href="{{ .RelPermalink }}" class="archives-card-post-link">
-                                <span class="archives-card-post-title">{{ .Title }}</span>
-                                <time datetime='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}' class="archives-card-post-date">
-                                    {{- .Date | time.Format (default "Jan 02, 2006" .Site.Params.dateFormat.published) -}}
-                                </time>
-                            </a>
-                        </li>
-                    {{- end -}}
-                </ul>
-            {{- end -}}
-        </div>
-    </div>
-{{- end -}}
-{{- /* End card */ -}}
+{{- else }}
+    </section>
+{{- end }}

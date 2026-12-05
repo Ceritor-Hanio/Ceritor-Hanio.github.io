@@ -1,86 +1,81 @@
-{{- /* Archives page: card-grid folder layout of all posts.
-       Overrides theme's layouts/archives.html.
-       Uses recursive partial "archives/card-folder.html" for rendering. */ -}}
 {{ define "body-class" }}template-archives{{ end }}
 
 {{ define "main" }}
-    <header>
-        <h2 class="section-title">{{ .Title }}</h2>
-    </header>
-
-    {{- /* Collect all post pages, sorted by date descending */ -}}
-    {{- $pages := where .Site.RegularPages "Section" "post" -}}
-    {{- $pages = $pages.ByDate.Reverse -}}
-
-    {{- /* Extract unique top-level directory names from file paths.
-           .File.Dir may use backslashes on Windows, normalize to forward slashes. */ -}}
-    {{- $topDirs := slice -}}
+    {{- $isChinese := eq .Language.Lang "zh-cn" -}}
+    {{- $labels := dict
+        "articles" (cond $isChinese "篇文章" "articles")
+        "article" (cond $isChinese "篇文章" "article")
+        "topics" (cond $isChinese "个主题" "topics")
+        "other" (cond $isChinese "其他文章" "Other articles")
+        "empty" (cond $isChinese "暂无归档文章" "No articles in this archive yet.")
+    -}}
+    {{- $pages := (where .Site.RegularPages "Section" "post").ByDate.Reverse -}}
+    {{- $topics := slice -}}
+    {{- $rootPages := slice -}}
     {{- range $pages -}}
-        {{- $rel := replace .File.Dir "\\" "/" -}}
-        {{- $rel = strings.TrimPrefix "post/" $rel -}}
-        {{- $rel = strings.TrimSuffix "/" $rel -}}
-        {{- if ne $rel "" -}}
-            {{- $first := index (strings.Split $rel "/") 0 -}}
-            {{- if not (in $topDirs $first) -}}
-                {{- $topDirs = $topDirs | append $first -}}
+        {{- with .File -}}
+            {{- $dir := strings.TrimPrefix "post/" (replace .Dir "\\" "/") -}}
+            {{- $topic := index (split $dir "/") 0 -}}
+            {{- if and $topic (not (in $topics $topic)) -}}
+                {{- $topics = $topics | append $topic -}}
             {{- end -}}
+        {{- end -}}
+        {{- if or (not .File) (eq (replace .File.Dir "\\" "/") "post/") -}}
+            {{- $rootPages = $rootPages | append . -}}
         {{- end -}}
     {{- end -}}
 
-    <div class="archives-card-grid">
-        {{- range sort $topDirs -}}
-            {{- $dirName := . -}}
-            {{- $dirPrefix := print $dirName "/" -}}
-            {{- $dirPages := slice -}}
-            {{- range $pages -}}
-                {{- $normDir := replace .File.Dir "\\" "/" -}}
-                {{- if strings.HasPrefix $normDir (print "post/" $dirPrefix) -}}
-                    {{- $dirPages = $dirPages | append . -}}
+    <div class="archives-page">
+        <header class="archives-hero">
+            <span class="archives-hero-mark" aria-hidden="true">{{ partial "helper/icon" "archives" }}</span>
+            <div class="archives-hero-heading">
+                <h1>{{ .Title }}</h1>
+                {{- with $pages -}}
+                    {{- $oldestYear := (index . (sub (len .) 1)).Date.Year -}}
+                    {{- $newestYear := (index . 0).Date.Year -}}
+                    <p class="archives-years">{{ $oldestYear }}{{ if ne $oldestYear $newestYear }}–{{ $newestYear }}{{ end }}</p>
                 {{- end -}}
-            {{- end -}}
-            {{- partial "archives/card-folder.html" (dict
-                "name"   $dirName
-                "prefix" $dirPrefix
-                "pages"  $dirPages
-                "depth"  0
-            ) -}}
+            </div>
+            <dl class="archives-stats">
+                <div>
+                    <dt>{{ cond (eq (len $pages) 1) $labels.article $labels.articles }}</dt>
+                    <dd>{{ len $pages }}</dd>
+                </div>
+                <div>
+                    <dt>{{ cond (and (not $isChinese) (eq (len $topics) 1)) "topic" $labels.topics }}</dt>
+                    <dd>{{ len $topics }}</dd>
+                </div>
+            </dl>
+        </header>
+
+        {{- if $pages -}}
+            <div class="archives-card-grid">
+                {{- range sort $topics -}}
+                    {{- $topic := . -}}
+                    {{- $prefix := print "post/" $topic "/" -}}
+                    {{- $topicPages := slice -}}
+                    {{- range $pages -}}
+                        {{- if and .File (strings.HasPrefix (replace .File.Dir "\\" "/") $prefix) -}}
+                            {{- $topicPages = $topicPages | append . -}}
+                        {{- end -}}
+                    {{- end -}}
+                    {{- partial "archives/card-folder.html" (dict "name" $topic "prefix" $prefix "pages" $topicPages "labels" $labels) -}}
+                {{- end -}}
+                {{- with $rootPages -}}
+                    {{- partial "archives/card-folder.html" (dict "name" $labels.other "pages" . "labels" $labels) -}}
+                {{- end -}}
+            </div>
+        {{- else -}}
+            <div class="archives-empty">
+                <p>{{ $labels.empty }}</p>
+                {{- range .Translations -}}
+                    {{- if where .Site.RegularPages "Section" "post" -}}
+                        <a href="{{ .RelPermalink }}">{{ cond $isChinese "浏览英文归档" "Browse Chinese archives" }}</a>
+                    {{- end -}}
+                {{- end -}}
+            </div>
         {{- end -}}
     </div>
 
     {{ partialCached "footer/footer" . }}
-
-    <script>
-        (function () {
-            const tooltip = document.createElement('div');
-            tooltip.className = 'archives-date-tooltip';
-            document.body.appendChild(tooltip);
-
-            let currentLink = null;
-
-            document.querySelector('.archives-card-grid').addEventListener('mouseover', function (e) {
-                const link = e.target.closest('.archives-card-post-link');
-                if (!link) return;
-
-                const timeEl = link.querySelector('.archives-card-post-date');
-                if (!timeEl) return;
-
-                currentLink = link;
-                tooltip.textContent = timeEl.textContent.trim();
-                tooltip.classList.add('visible');
-            });
-
-            document.querySelector('.archives-card-grid').addEventListener('mousemove', function (e) {
-                if (!currentLink) return;
-                tooltip.style.left = e.clientX + 'px';
-                tooltip.style.top = e.clientY + 'px';
-            });
-
-            document.querySelector('.archives-card-grid').addEventListener('mouseout', function (e) {
-                const link = e.target.closest('.archives-card-post-link');
-                if (link && e.relatedTarget && link.contains(e.relatedTarget)) return;
-                currentLink = null;
-                tooltip.classList.remove('visible');
-            });
-        })();
-    </script>
 {{ end }}
