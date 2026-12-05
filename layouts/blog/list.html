@@ -1,15 +1,88 @@
-{{ define "main" }}
-    {{- $pages := where site.RegularPages "Section" "post" -}}
+{{ define "body-class" }}template-blog{{ end }}
 
-    <section class="article-list">
-        {{ range $pages }}
-            {{ partial "article-list/default" . }}
-        {{ end }}
-    </section>
-
-    {{- partial "footer/footer" . -}}
+{{ define "head" }}
+    {{- $sidebar := resources.Get "js/blog-sidebar.js" | minify | fingerprint -}}
+    <script src="{{ $sidebar.RelPermalink }}" defer></script>
 {{ end }}
 
-{{ define "right-sidebar" }}
-    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ define "main" }}
+    {{- $zh := eq .Language.Lang "zh-cn" -}}
+    {{- $pages := (where .Site.RegularPages "Section" "post").ByDate.Reverse -}}
+    {{- $years := $pages.GroupByDate "2006" -}}
+    <div class="blog-page">
+        <header class="blog-hero">
+            <h1>{{ .Title }}</h1>
+            <span aria-hidden="true">{{ partial "helper/icon" "article" }}</span>
+        </header>
+
+        <div class="blog-toolbar">
+            {{- $countLabel := cond $zh "篇文章" (cond (eq (len $pages) 1) "article" "articles") -}}
+            <p><strong>{{ len $pages }}</strong> {{ $countLabel }}</p>
+            <button class="blog-sidebar-toggle" type="button" aria-controls="blog-sidebar" aria-expanded="true" hidden
+                data-open-label="{{ cond $zh "展开侧栏" "Show sidebar" }}"
+                data-close-label="{{ cond $zh "收起侧栏" "Hide sidebar" }}">
+                <span data-sidebar-label>{{ cond $zh "收起侧栏" "Hide sidebar" }}</span>
+                <span class="blog-sidebar-chevron" aria-hidden="true">{{ partial "helper/icon" "chevron-right" }}</span>
+            </button>
+        </div>
+
+        <div class="blog-layout">
+            <div class="blog-panel-slot">
+                <div class="blog-sidebar-resize" role="separator" aria-orientation="vertical"
+                    aria-controls="blog-sidebar" aria-label="{{ cond $zh "调整侧栏宽度" "Resize sidebar" }}" tabindex="0" hidden></div>
+                <aside class="blog-sidebar" id="blog-sidebar" aria-label="{{ cond $zh "文章导航" "Post navigation" }}">
+                    {{- with .Site.GetPage "/page/search" }}
+                        <form class="blog-search" action="{{ .RelPermalink }}" role="search">
+                            <input type="search" name="keyword" required
+                                aria-label="{{ T "search.title" }}" placeholder="{{ T "search.placeholder" }}">
+                            <button type="submit" aria-label="{{ T "search.title" }}">
+                                <span aria-hidden="true">{{ partial "helper/icon" "search" }}</span>
+                            </button>
+                        </form>
+                    {{- end }}
+                    {{- $archive := .Site.GetPage "/page/archives" -}}
+                    {{- if or $years $archive }}
+                        <nav class="blog-year-nav" aria-label="{{ cond $zh "按年份浏览" "Browse by year" }}">
+                            <h2>{{ cond $zh "按年份浏览" "Browse by year" }}</h2>
+                            {{- range $years }}
+                                <a href="#posts-{{ .Key }}"><span>{{ .Key }}</span><span class="blog-year-count">{{ len .Pages }}</span></a>
+                            {{- end }}
+                            {{- with $archive }}
+                                <a class="blog-archive-link" href="{{ .RelPermalink }}">{{ cond $zh "查看完整归档" "View full archive" }}</a>
+                            {{- end }}
+                        </nav>
+                    {{- end }}
+                    {{- with .Site.Taxonomies.categories }}
+                        {{ partial "widget/categories" (dict "Context" $ "Params" (dict "limit" 10)) }}
+                    {{- end }}
+                    {{- with .Site.Taxonomies.tags }}
+                        {{ partial "widget/tag-cloud" (dict "Context" $ "Params" (dict "limit" 10)) }}
+                    {{- end }}
+                </aside>
+            </div>
+
+            <div class="blog-feed">
+                {{- range $years }}
+                    <section class="blog-year" id="posts-{{ .Key }}" aria-labelledby="blog-year-title-{{ .Key }}">
+                        <h2 id="blog-year-title-{{ .Key }}">{{ .Key }}</h2>
+                        <div class="article-list blog-post-list">
+                            {{- range .Pages }}
+                                {{ partial "article-list/default" . }}
+                            {{- end }}
+                        </div>
+                    </section>
+                {{- else }}
+                    <div class="blog-empty">
+                        <p>{{ cond $zh "暂无文章" "No articles in this language yet." }}</p>
+                        {{- range .Translations }}
+                            {{- if where .Site.RegularPages "Section" "post" }}
+                                <a href="{{ .RelPermalink }}">{{ cond $zh "浏览英文博客" "Browse the Chinese blog" }}</a>
+                            {{- end }}
+                        {{- end }}
+                    </div>
+                {{- end }}
+            </div>
+        </div>
+    </div>
+    {{ partialCached "footer/footer" . }}
 {{ end }}

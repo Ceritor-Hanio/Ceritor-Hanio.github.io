@@ -1,0 +1,6 @@
+{{ define "body-class" }}template-about{{ end }}
+
+{{ define "main" }}
+    {{ partial "about/profile.html" . }}
+    {{ partialCached "footer/footer" . }}
+{{ end }}

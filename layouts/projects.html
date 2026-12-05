@@ -1,0 +1,44 @@
+{{ define "body-class" }}template-projects{{ end }}
+
+{{ define "main" }}
+    <div class="projects-page">
+        <header class="projects-hero">
+            <h1>{{ .Title }}</h1>
+            <span class="projects-hero-mark" aria-hidden="true">{{ partial "helper/icon" "tag" }}</span>
+        </header>
+
+        <div class="projects-grid">
+            {{- range $project := .Params.projects }}
+                <article class="projects-card">
+                    <span class="projects-card-icon" aria-hidden="true">{{ partial "helper/icon" .icon }}</span>
+                    <h2>{{ .title }}</h2>
+                    <p>{{ .description }}</p>
+
+                    {{- with .stack }}
+                        <ul class="projects-stack" role="list">
+                            {{- range . }}
+                                <li>{{ . }}</li>
+                            {{- end }}
+                        </ul>
+                    {{- end }}
+
+                    {{- if or .recognition .repository }}
+                        <footer class="projects-card-footer">
+                            {{- with .recognition }}
+                                <p class="projects-recognition">{{ . }}</p>
+                            {{- end }}
+                            {{- with .repository }}
+                                <a href="{{ . }}" class="projects-repository">
+                                    <span aria-hidden="true">{{ partial "helper/icon" "brand-github" }}</span>
+                                    {{ $project.repository_label }}
+                                </a>
+                            {{- end }}
+                        </footer>
+                    {{- end }}
+                </article>
+            {{- end }}
+        </div>
+    </div>
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}

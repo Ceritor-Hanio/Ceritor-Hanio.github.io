@@ -19,7 +19,7 @@
 
 {{ define "main" }}
     {{- $page := site.GetPage "/page/about" -}}
-    {{ partial "article/article.html" $page }}
+    {{ partial "about/profile.html" $page }}
 
     {{ if $page.Params.links }}
         {{ partial "article/components/links" $page }}
