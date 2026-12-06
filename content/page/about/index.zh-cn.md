@@ -106,44 +106,70 @@ comments: false
     <div class="skill-category">
         <h3 class="skill-category-title">编程语言</h3>
         <div class="skill-tags">
-            <span class="skill-tag"><span class="skill-level level-expert"></span>JavaScript</span>
-            <span class="skill-tag"><span class="skill-level level-expert"></span>TypeScript</span>
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>Python</span>
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>Go</span>
-            <span class="skill-tag"><span class="skill-level level-intermediate"></span>Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">Go</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">Java</span>
+        </div>
+    </div>
+    <div class="skill-category">
+        <h3 class="skill-category-title">机器学习与计算机视觉</h3>
+        <div class="skill-tags">
+            <span class="skill-tag">PyTorch</span>
+            <span class="skill-tag">YOLOv8</span>
+            <span class="skill-tag">OpenCV</span>
+            <span class="skill-tag">LeRobot</span>
+            <span class="skill-tag">ACT</span>
+            <span class="skill-tag">PPO</span>
+            <span class="skill-tag">行为克隆（BC）</span>
+            <span class="skill-tag">昇腾 CANN</span>
+        </div>
+    </div>
+    <div class="skill-category">
+        <h3 class="skill-category-title">机器人与仿真</h3>
+        <div class="skill-tags">
+            <span class="skill-tag">ROS / ROS 2</span>
+            <span class="skill-tag">Gazebo</span>
+            <span class="skill-tag">PX4 / MAVROS</span>
+            <span class="skill-tag">RACER</span>
+            <span class="skill-tag">EGO-Planner</span>
+            <span class="skill-tag">Arduino</span>
+            <span class="skill-tag">SO101</span>
         </div>
     </div>
     <div class="skill-category">
         <h3 class="skill-category-title">前端技术</h3>
         <div class="skill-tags">
-            <span class="skill-tag"><span class="skill-level level-expert"></span>React</span>
-            <span class="skill-tag"><span class="skill-level level-expert"></span>Vue</span>
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>Next.js</span>
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>Tailwind CSS</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Vue</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">Tailwind CSS</span>
         </div>
     </div>
     <div class="skill-category">
-        <h3 class="skill-category-title">后端 & 数据库</h3>
+        <h3 class="skill-category-title">后端与数据存储</h3>
         <div class="skill-tags">
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>Node.js</span>
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>MySQL</span>
-            <span class="skill-tag"><span class="skill-level level-intermediate"></span>Redis</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">WebSocket</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Redis</span>
+            <span class="skill-tag">MinIO</span>
         </div>
     </div>
     <div class="skill-category">
-        <h3 class="skill-category-title">工具 & 其他</h3>
+        <h3 class="skill-category-title">开发与部署</h3>
         <div class="skill-tags">
-            <span class="skill-tag"><span class="skill-level level-expert"></span>Git</span>
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>Docker</span>
-            <span class="skill-tag"><span class="skill-level level-advanced"></span>Linux</span>
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Hugo</span>
+            <span class="skill-tag">GitHub Pages</span>
         </div>
     </div>
 </div>
-<p class="resume-legend">
-    <span class="skill-level level-expert"></span> 精通 &nbsp;&nbsp;
-    <span class="skill-level level-advanced"></span> 熟练 &nbsp;&nbsp;
-    <span class="skill-level level-intermediate"></span> 掌握
-</p>
 </section>
 
 </div>

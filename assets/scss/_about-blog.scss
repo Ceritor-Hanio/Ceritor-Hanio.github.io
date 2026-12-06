@@ -189,29 +189,6 @@
         line-height: 1.45;
     }
 
-    .skill-level {
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        border: 1px solid var(--panel-accent);
-        border-radius: 50%;
-        vertical-align: middle;
-
-        &.level-expert {
-            background: var(--panel-accent);
-        }
-
-        &.level-advanced {
-            background: linear-gradient(to right, var(--panel-accent) 50%, transparent 50%);
-        }
-    }
-
-    .resume-legend {
-        margin: 14px 0 0;
-        color: var(--card-text-color-secondary);
-        font-size: 1.25rem;
-    }
-
     a {
         color: var(--panel-accent);
         text-decoration: underline;
@@ -237,11 +214,11 @@
 }
 
 @container about-layout (min-width: 840px) {
-    .about-page :is(.traits-container, .skills-container) {
+    .about-page .traits-container {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .about-page .resume-project-grid {
+    .about-page :is(.skills-container, .resume-project-grid) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
