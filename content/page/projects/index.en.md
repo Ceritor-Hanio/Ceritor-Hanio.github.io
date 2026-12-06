@@ -10,6 +10,8 @@ menu:
         params:
             icon: tag
 projects_navigation_label: Project categories
+projects_filter_label: Filter personal projects by tag
+projects_filter_all_label: All
 project_groups:
     - id: competitions
       title: Competitions
@@ -43,14 +45,12 @@ project_groups:
             icon: categories
             description: Entered in the Tropic of Cancer Hackathon (北回归线黑客松). Collected 100 putting demonstrations with two cameras, trained an ACT policy using LeRobot, and deployed it on a physical SO101 arm. A trial counted as successful when the ball went into the hole.
             stack: [SO101, LeRobot, ACT, Dual cameras]
-    - id: training
-      title: Practical Training
-      projects:
           - title: Ascend CANN Operator Training
             catalog_id: P006
             icon: categories
             description: Training materials cover the GELU, GlobalAvgPool, and QMMCustom operator exercises and include submission packages and reports.
             stack: ["Ascend CANN"]
+            recognition: First place in the campus competition
     - id: research
       title: Research
       projects:
@@ -72,28 +72,58 @@ project_groups:
             icon: article
             description: Documents a local WeKnora development setup with launch scripts for the Go backend and web frontend, plus Docker Compose overrides.
             stack: ["WeKnora","Go","Docker Compose"]
-    - id: prototypes
-      title: Engineering Prototypes
-      projects:
-          - title: BlindTag Multiplayer Party Game
-            catalog_id: P010
-            icon: categories
-            description: A Unity multiplayer prototype with a layered architecture, LAN play notes, and test results.
-            stack: ["Unity","LAN Multiplayer"]
     - id: personal
       title: Personal Projects
       projects:
           - title: art_AInews · AI News Video Workflow Design
             catalog_id: P011
+            tags: [Content Automation]
             icon: article
             description: Designs a workflow for automated news video production, covering source collection, video generation, and upload.
             stack: ["Workflow Design"]
           - title: Personal Blog
+            tags: [Personal Site]
             icon: home
             description: Built a Hugo site on GitHub Pages with Markdown publishing, syntax highlighting, and a dark mode.
             stack: [Hugo, Go, GitHub Pages]
             repository: https://github.com/Ceritor-Hanio/Ceritor-Hanio.github.io
             repository_label: View source
+          - title: BlindTag Multiplayer Party Game
+            catalog_id: P010
+            tags: [Prototype]
+            icon: categories
+            description: A Unity multiplayer prototype with a layered architecture, LAN play notes, and test results.
+            stack: ["Unity","LAN Multiplayer"]
+          - title: Prompt Generation and Packaging Tool
+            catalog_id: P015
+            tags: [Prompt Tools, External Collaboration Lead]
+            icon: article
+            description: Contains scripts for generating system prompts and configuration for packaging the tool.
+            stack: ["Python","LLM"]
+          - title: Local Research and Internship Dashboard
+            catalog_id: P016
+            tags: [Career Tools]
+            icon: article
+            description: A local dashboard that lists research opportunities, industry roles, and leads awaiting confirmation, with sources for individual entries.
+            stack: ["Web","Data Curation"]
+          - title: Local AI Learning Site
+            catalog_id: P017
+            tags: [Learning Tools]
+            icon: article
+            description: Organizes AI lessons by prerequisite and includes worked examples, practice questions, study notes, and review records.
+            stack: ["Web","Knowledge Organization"]
+          - title: Interview Guide to Anomaly Detection in AI-Generated Images
+            catalog_id: P018
+            tags: [Learning Tools]
+            icon: article
+            description: An offline learning site with searchable questions, mock interviews, and local notes.
+            stack: ["Static Site","Computer Vision"]
+          - title: ROS 2 Robot Data Collection and Fault Diagnosis Tool
+            catalog_id: P019
+            tags: [Robotics Tools, Planned Work]
+            icon: categories
+            description: A plan to connect robot data collection, quality checks, and fault experiments using ROS 2 and C++.
+            stack: ["ROS 2","C++"]
     - id: collaboration
       title: External Collaboration Leads
       projects:
@@ -112,38 +142,4 @@ project_groups:
             icon: article
             description: An online programming assessment project with a web frontend, backend, and problem bank.
             stack: ["Web","Online Judging"]
-          - title: Prompt Generation and Packaging Tool
-            catalog_id: P015
-            icon: article
-            description: Contains scripts for generating system prompts and configuration for packaging the tool.
-            stack: ["Python","LLM"]
-    - id: career-tools
-      title: Career Tools
-      projects:
-          - title: Local Research and Internship Dashboard
-            catalog_id: P016
-            icon: article
-            description: A local dashboard that lists research opportunities, industry roles, and leads awaiting confirmation, with sources for individual entries.
-            stack: ["Web","Data Curation"]
-    - id: learning-tools
-      title: Learning Tools
-      projects:
-          - title: Local AI Learning Site
-            catalog_id: P017
-            icon: article
-            description: Organizes AI lessons by prerequisite and includes worked examples, practice questions, study notes, and review records.
-            stack: ["Web","Knowledge Organization"]
-          - title: Interview Guide to Anomaly Detection in AI-Generated Images
-            catalog_id: P018
-            icon: article
-            description: An offline learning site with searchable questions, mock interviews, and local notes.
-            stack: ["Static Site","Computer Vision"]
-    - id: planned
-      title: Planned Work
-      projects:
-          - title: ROS 2 Robot Data Collection and Fault Diagnosis Tool
-            catalog_id: P019
-            icon: categories
-            description: A plan to connect robot data collection, quality checks, and fault experiments using ROS 2 and C++.
-            stack: ["ROS 2","C++"]
 ---

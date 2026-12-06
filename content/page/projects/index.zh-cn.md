@@ -10,6 +10,8 @@ menu:
         params:
             icon: tag
 projects_navigation_label: 项目分类
+projects_filter_label: 按标签筛选个人项目
+projects_filter_all_label: 全部
 project_groups:
     - id: competitions
       title: 竞赛
@@ -43,14 +45,12 @@ project_groups:
             icon: categories
             description: 北回归线黑客松参赛项目。使用双相机采集 100 条击球演示，在 LeRobot 上训练 ACT 策略并部署到 SO101 真机，以球是否入洞作为试跑判据。
             stack: [SO101, LeRobot, ACT, 双相机]
-    - id: training
-      title: 实训
-      projects:
           - title: 昇腾 CANN 算子实训
             catalog_id: P006
             icon: categories
             description: 实训材料涵盖 GELU、GlobalAvgPool 和 QMMCustom 三道算子题，包含提交包与实验报告。
             stack: ["Ascend CANN"]
+            recognition: 获校内赛第一名
     - id: research
       title: 研究
       projects:
@@ -72,28 +72,58 @@ project_groups:
             icon: article
             description: 整理 WeKnora 的本地开发环境，涵盖 Go 后端、Web 前端的启动脚本及 Docker Compose 覆盖配置。
             stack: ["WeKnora","Go","Docker Compose"]
-    - id: prototypes
-      title: 工程原型
-      projects:
-          - title: BlindTag 多人派对游戏
-            catalog_id: P010
-            icon: categories
-            description: Unity 多人游戏原型，已有分层架构、局域网联机阶段记录和测试结果。
-            stack: ["Unity","局域网联机"]
     - id: personal
       title: 个人项目
       projects:
           - title: art_AInews · AI 新闻视频制作方案
             catalog_id: P011
+            tags: [内容自动化]
             icon: article
             description: 设计自动化新闻视频制作流程，分别梳理素材采集、视频生成和上传环节。
             stack: ["流程设计"]
           - title: 个人博客
+            tags: [个人站点]
             icon: home
             description: 使用 Hugo 搭建并通过 GitHub Pages 发布个人博客，支持 Markdown 写作、代码高亮和深色模式。
             stack: [Hugo, Go, GitHub Pages]
             repository: https://github.com/Ceritor-Hanio/Ceritor-Hanio.github.io
             repository_label: 查看源码
+          - title: BlindTag 多人派对游戏
+            catalog_id: P010
+            tags: [工程原型]
+            icon: categories
+            description: Unity 多人游戏原型，已有分层架构、局域网联机阶段记录和测试结果。
+            stack: ["Unity","局域网联机"]
+          - title: 提示词生成与打包工具
+            catalog_id: P015
+            tags: [提示词工具, 外部协作线索]
+            icon: article
+            description: 包含生成系统提示词的脚本和相应的打包配置。
+            stack: ["Python","LLM"]
+          - title: 本地科研与企业实习看板
+            catalog_id: P016
+            tags: [求职工具]
+            icon: article
+            description: 在本地看板中分别展示科研机会、企业职位和待确认线索，并保留各条信息的来源。
+            stack: ["Web","数据整理"]
+          - title: 本地 AI 知识站
+            catalog_id: P017
+            tags: [学习工具]
+            icon: article
+            description: 按知识前置关系组织课程，汇集算例、题库、学习便签和核查记录。
+            stack: ["Web","知识组织"]
+          - title: AIGC 图像异常检测面试手册
+            catalog_id: P018
+            tags: [学习工具]
+            icon: article
+            description: 离线学习站点，提供题目检索、模拟面试和本地笔记。
+            stack: ["静态网站","计算机视觉"]
+          - title: ROS 2 机器人数据采集与故障诊断工具
+            catalog_id: P019
+            tags: [机器人开发工具, 补强计划]
+            icon: categories
+            description: 拟用 ROS 2 和 C++ 串联机器人数据采集、质量检查和故障实验。
+            stack: ["ROS 2","C++"]
     - id: collaboration
       title: 外部协作线索
       projects:
@@ -112,38 +142,4 @@ project_groups:
             icon: article
             description: 在线编程评测项目，涵盖 Web 前端、后端和题库。
             stack: ["Web","在线评测"]
-          - title: 提示词生成与打包工具
-            catalog_id: P015
-            icon: article
-            description: 包含生成系统提示词的脚本和相应的打包配置。
-            stack: ["Python","LLM"]
-    - id: career-tools
-      title: 求职工具
-      projects:
-          - title: 本地科研与企业实习看板
-            catalog_id: P016
-            icon: article
-            description: 在本地看板中分别展示科研机会、企业职位和待确认线索，并保留各条信息的来源。
-            stack: ["Web","数据整理"]
-    - id: learning-tools
-      title: 学习工具
-      projects:
-          - title: 本地 AI 知识站
-            catalog_id: P017
-            icon: article
-            description: 按知识前置关系组织课程，汇集算例、题库、学习便签和核查记录。
-            stack: ["Web","知识组织"]
-          - title: AIGC 图像异常检测面试手册
-            catalog_id: P018
-            icon: article
-            description: 离线学习站点，提供题目检索、模拟面试和本地笔记。
-            stack: ["静态网站","计算机视觉"]
-    - id: planned
-      title: 补强计划
-      projects:
-          - title: ROS 2 机器人数据采集与故障诊断工具
-            catalog_id: P019
-            icon: categories
-            description: 拟用 ROS 2 和 C++ 串联机器人数据采集、质量检查和故障实验。
-            stack: ["ROS 2","C++"]
 ---

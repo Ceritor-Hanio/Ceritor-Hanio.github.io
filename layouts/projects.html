@@ -1,5 +1,10 @@
 {{ define "body-class" }}template-projects{{ end }}
 
+{{ define "head" }}
+    {{- $filters := resources.Get "js/project-filters.js" | minify | fingerprint -}}
+    <script src="{{ $filters.RelPermalink }}" defer></script>
+{{ end }}
+
 {{ define "main" }}
     {{- $groups := .Params.project_groups -}}
     <div class="projects-page">
@@ -17,11 +22,30 @@
         {{- range $groups }}
             <section class="projects-group" id="projects-{{ .id }}" aria-labelledby="projects-{{ .id }}-title">
                 <h2 id="projects-{{ .id }}-title">{{ .title }}</h2>
+                {{- $tags := slice -}}
+                {{- range .projects -}}
+                    {{- with .tags }}{{ $tags = union $tags . }}{{ end -}}
+                {{- end -}}
+                {{- with $tags }}
+                    <div class="projects-filters" data-project-filters role="group" aria-label="{{ $.Params.projects_filter_label }}" hidden>
+                        <button type="button" data-project-filter="" aria-pressed="true">{{ $.Params.projects_filter_all_label }}</button>
+                        {{- range . }}
+                            <button type="button" data-project-filter="{{ . }}" aria-pressed="false">{{ . }}</button>
+                        {{- end }}
+                    </div>
+                {{- end }}
                 <div class="projects-grid">
                     {{- range $project := .projects }}
-                        <article class="projects-card">
+                        <article class="projects-card"{{ with .tags }} data-project-tags="{{ delimit . "|" }}"{{ end }}>
                             <span class="projects-card-icon" aria-hidden="true">{{ partial "helper/icon" .icon }}</span>
                             <h3>{{ .title }}</h3>
+                            {{- with .tags }}
+                                <ul class="projects-stack projects-tags" role="list">
+                                    {{- range . }}
+                                        <li>{{ . }}</li>
+                                    {{- end }}
+                                </ul>
+                            {{- end }}
                             <p>{{ .description }}</p>
 
                             {{- with .stack }}
