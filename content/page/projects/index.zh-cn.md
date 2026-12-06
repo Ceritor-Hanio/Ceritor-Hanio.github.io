@@ -34,12 +34,9 @@ project_groups:
             description: 负责地面站视觉识别和机械臂控制。操作员从 YOLO 识别结果中选定目标后，地面站通过串口发送坐标，由 Arduino 控制三自由度机械臂抓取和放置。
             stack: [Python, YOLO, C, Arduino]
             recognition: 团队获 2025 年 CADC 模拟搜救赛项一等奖
-    - id: robotics
-      title: 机器人工程
-      projects:
           - title: SO101 桌上高尔夫 · 球杆抓取与击球
             icon: categories
-            description: 使用双相机采集 100 条击球演示，在 LeRobot 上训练 ACT 策略并部署到 SO101 真机，以球是否入洞作为试跑判据。
+            description: 北回归线黑客松参赛项目。使用双相机采集 100 条击球演示，在 LeRobot 上训练 ACT 策略并部署到 SO101 真机，以球是否入洞作为试跑判据。
             stack: [SO101, LeRobot, ACT, 双相机]
     - id: personal
       title: 个人项目

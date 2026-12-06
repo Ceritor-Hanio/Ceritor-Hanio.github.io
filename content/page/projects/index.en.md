@@ -34,12 +34,9 @@ project_groups:
             description: Built the ground-station vision and arm-control workflow. After the operator selects a YOLO detection, the ground station sends its coordinates over serial to an Arduino that controls a three-degree-of-freedom arm for pick-and-place.
             stack: [Python, YOLO, C, Arduino]
             recognition: Team won first prize in the simulated search and rescue event at CADC 2025
-    - id: robotics
-      title: Robotics Engineering
-      projects:
           - title: SO101 Tabletop Golf · Club Grasping and Putting
             icon: categories
-            description: Collected 100 putting demonstrations with two cameras, trained an ACT policy using LeRobot, and deployed it on a physical SO101 arm. A trial counted as successful when the ball went into the hole.
+            description: Entered in the Tropic of Cancer Hackathon (北回归线黑客松). Collected 100 putting demonstrations with two cameras, trained an ACT policy using LeRobot, and deployed it on a physical SO101 arm. A trial counted as successful when the ball went into the hole.
             stack: [SO101, LeRobot, ACT, Dual cameras]
     - id: personal
       title: Personal Projects
