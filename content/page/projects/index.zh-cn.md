@@ -60,7 +60,7 @@ project_groups:
             description: 围绕同一张生成图像对照不同鉴伪理由，已有实验预测记录和方案整理。
             stack: ["视觉鉴伪","多模态"]
     - id: open-source
-      title: 开源调研
+      title: 开源项目
       projects:
           - title: LeRobot 源码架构与 PR 候选分析
             catalog_id: P008
@@ -96,7 +96,7 @@ project_groups:
             stack: ["Unity","局域网联机"]
           - title: 提示词生成与打包工具
             catalog_id: P015
-            tags: [提示词工具, 外部协作线索]
+            tags: [提示词工具, 外包]
             icon: article
             description: 包含生成系统提示词的脚本和相应的打包配置。
             stack: ["Python","LLM"]
@@ -125,7 +125,7 @@ project_groups:
             description: 拟用 ROS 2 和 C++ 串联机器人数据采集、质量检查和故障实验。
             stack: ["ROS 2","C++"]
     - id: collaboration
-      title: 外部协作线索
+      title: 外包
       projects:
           - title: PTE 学习平台
             catalog_id: P012

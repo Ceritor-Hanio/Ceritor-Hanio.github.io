@@ -1,3 +1,6 @@
+toggleMenu = "切换菜单"
+darkMode = "深色模式"
+
 [article]
     tableOfContents = "文章目录"
     readingTime = "约 {{ .Count }} 分钟"

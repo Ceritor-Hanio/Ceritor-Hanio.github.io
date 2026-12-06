@@ -60,7 +60,7 @@ project_groups:
             description: Explores how different rationales support forensic judgments about the same generated image, with experiment predictions and notes on the study design.
             stack: ["Image Forensics","Multimodal Evaluation"]
     - id: open-source
-      title: Open-Source Exploration
+      title: Open-Source Projects
       projects:
           - title: LeRobot Architecture and Potential Pull Requests
             catalog_id: P008
@@ -96,7 +96,7 @@ project_groups:
             stack: ["Unity","LAN Multiplayer"]
           - title: Prompt Generation and Packaging Tool
             catalog_id: P015
-            tags: [Prompt Tools, External Collaboration Lead]
+            tags: [Prompt Tools, Contract Projects]
             icon: article
             description: Contains scripts for generating system prompts and configuration for packaging the tool.
             stack: ["Python","LLM"]
@@ -125,7 +125,7 @@ project_groups:
             description: A plan to connect robot data collection, quality checks, and fault experiments using ROS 2 and C++.
             stack: ["ROS 2","C++"]
     - id: collaboration
-      title: External Collaboration Leads
+      title: Contract Projects
       projects:
           - title: PTE Study Platform
             catalog_id: P012
