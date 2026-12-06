@@ -6,6 +6,15 @@
     --article-inset: clamp(16px, 3.2vw, 44px);
     --article-measure: 90rem;
     --article-width: 106rem;
+    --pre-background-color: #f3f6fa;
+    --pre-text-color: #243347;
+    --article-code-border: #d9e2ed;
+    --article-code-muted: #526275;
+    --article-code-keyword: #215da8;
+    --article-code-name: #11606c;
+    --article-code-string: #216440;
+    --article-code-number: #69409f;
+    --article-code-operator: #a03464;
 
     @include respond(lg) {
         .main-container {
@@ -17,6 +26,15 @@
 [data-scheme="dark"] .article-page {
     --article-blue: #a6c9ff;
     --article-teal: #91dccf;
+    --pre-background-color: #1c2634;
+    --pre-text-color: #dce7f5;
+    --article-code-border: #38485e;
+    --article-code-muted: #a2b3c8;
+    --article-code-keyword: #a0c8ff;
+    --article-code-name: #80d8e2;
+    --article-code-string: #a1dbab;
+    --article-code-number: #cfb4ff;
+    --article-code-operator: #f2a4c7;
 }
 
 .article-page .main-article {
@@ -244,6 +262,7 @@
             max-width: 100%;
             margin-block: 0.8em;
             padding: 6px 10px;
+            border: 1px solid var(--article-code-border);
             border-radius: 8px;
             font-size: 0.86em;
         }
@@ -253,7 +272,9 @@
         }
 
         .highlight {
-            border: 1px solid var(--article-rule);
+            .chroma {
+                background-color: transparent;
+            }
 
             &:has(> .copyCodeButton) {
                 display: grid;
@@ -275,12 +296,52 @@
             .copyCodeButton {
                 position: static;
                 padding: 1px 6px;
-                border: 1px solid var(--article-rule);
+                border: 1px solid var(--article-code-border);
                 border-radius: 5px;
+                background-color: color-mix(in srgb, var(--pre-background-color) 94%, var(--pre-text-color));
+                box-shadow: none;
+                color: var(--pre-text-color);
                 font-size: 1.15rem;
                 line-height: 1.35;
                 white-space: nowrap;
                 opacity: 1;
+            }
+        }
+
+        .chroma {
+            background-color: var(--pre-background-color);
+            color: var(--pre-text-color);
+
+            .hl {
+                background-color: color-mix(in srgb, var(--article-code-keyword) 12%, var(--pre-background-color));
+            }
+
+            :is(.ln, .lnt, .c, .c1, .ch, .cm, .cp, .cpf, .cs, .gu) {
+                color: var(--article-code-muted);
+            }
+
+            :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .no) {
+                color: var(--article-code-keyword);
+            }
+
+            :is(.na, .nc, .nd, .ne, .nf, .nx, .gi) {
+                color: var(--article-code-name);
+            }
+
+            :is(.ld, .s, .s1, .s2, .sa, .sb, .sc, .sd, .dl, .sh, .si, .sr, .ss, .sx) {
+                color: var(--article-code-string);
+            }
+
+            :is(.l, .m, .mb, .mf, .mh, .mi, .il, .mo, .se) {
+                color: var(--article-code-number);
+            }
+
+            :is(.err, .gd, .nt, .o, .ow) {
+                color: var(--article-code-operator);
+            }
+
+            :is(.n, .nb, .bp, .ni, .fm, .nl, .nn, .py, .nv, .vc, .vg, .vi, .vm, .p) {
+                color: var(--pre-text-color);
             }
         }
 
