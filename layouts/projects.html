@@ -1,43 +1,55 @@
 {{ define "body-class" }}template-projects{{ end }}
 
 {{ define "main" }}
+    {{- $groups := .Params.project_groups -}}
     <div class="projects-page">
         <header class="projects-hero">
             <h1>{{ .Title }}</h1>
             <span class="projects-hero-mark" aria-hidden="true">{{ partial "helper/icon" "tag" }}</span>
         </header>
 
-        <div class="projects-grid">
-            {{- range $project := .Params.projects }}
-                <article class="projects-card">
-                    <span class="projects-card-icon" aria-hidden="true">{{ partial "helper/icon" .icon }}</span>
-                    <h2>{{ .title }}</h2>
-                    <p>{{ .description }}</p>
-
-                    {{- with .stack }}
-                        <ul class="projects-stack" role="list">
-                            {{- range . }}
-                                <li>{{ . }}</li>
-                            {{- end }}
-                        </ul>
-                    {{- end }}
-
-                    {{- if or .recognition .repository }}
-                        <footer class="projects-card-footer">
-                            {{- with .recognition }}
-                                <p class="projects-recognition">{{ . }}</p>
-                            {{- end }}
-                            {{- with .repository }}
-                                <a href="{{ . }}" class="projects-repository">
-                                    <span aria-hidden="true">{{ partial "helper/icon" "brand-github" }}</span>
-                                    {{ $project.repository_label }}
-                                </a>
-                            {{- end }}
-                        </footer>
-                    {{- end }}
-                </article>
+        <nav class="projects-nav" aria-label="{{ .Params.projects_navigation_label }}">
+            {{- range $groups }}
+                <a href="#projects-{{ .id }}">{{ .title }}</a>
             {{- end }}
-        </div>
+        </nav>
+
+        {{- range $groups }}
+            <section class="projects-group" id="projects-{{ .id }}" aria-labelledby="projects-{{ .id }}-title">
+                <h2 id="projects-{{ .id }}-title">{{ .title }}</h2>
+                <div class="projects-grid">
+                    {{- range $project := .projects }}
+                        <article class="projects-card">
+                            <span class="projects-card-icon" aria-hidden="true">{{ partial "helper/icon" .icon }}</span>
+                            <h3>{{ .title }}</h3>
+                            <p>{{ .description }}</p>
+
+                            {{- with .stack }}
+                                <ul class="projects-stack" role="list">
+                                    {{- range . }}
+                                        <li>{{ . }}</li>
+                                    {{- end }}
+                                </ul>
+                            {{- end }}
+
+                            {{- if or .recognition .repository }}
+                                <footer class="projects-card-footer">
+                                    {{- with .recognition }}
+                                        <p class="projects-recognition">{{ . }}</p>
+                                    {{- end }}
+                                    {{- with .repository }}
+                                        <a href="{{ . }}" class="projects-repository">
+                                            <span aria-hidden="true">{{ partial "helper/icon" "brand-github" }}</span>
+                                            {{ $project.repository_label }}
+                                        </a>
+                                    {{- end }}
+                                </footer>
+                            {{- end }}
+                        </article>
+                    {{- end }}
+                </div>
+            </section>
+        {{- end }}
     </div>
 
     {{ partialCached "footer/footer" . }}
