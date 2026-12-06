@@ -54,7 +54,7 @@ comments: false
         <div class="timeline-date">2021.09 - 2024.06</div>
         <h3 class="timeline-title">汕头市潮阳实验学校</h3>
         <div class="timeline-subtitle">理科方向</div>
-        <div class="timeline-desc">信息竞赛二等奖</div>
+        <p class="award-line">信息竞赛 · 二等奖</p>
     </div>
     <div class="timeline-item">
         <div class="timeline-dot"></div>
@@ -75,7 +75,8 @@ comments: false
             <span class="project-tag">Arduino</span>
             <span class="project-tag">舵机控制</span>
         </div>
-        <div class="project-desc">构建地面站，远程控制机上机械臂抓取物品。团队作品获CADC国家一等奖。</div>
+        <div class="project-desc">构建地面站，远程控制机上机械臂抓取物品。</div>
+        {{< project-award "P002" >}}
     </div>
     <div class="project-card">
         <h3 class="project-title">在线英文语音ai评测</h3>

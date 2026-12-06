@@ -138,6 +138,11 @@
         line-height: 1.65;
     }
 
+    .award-line {
+        margin-top: 8px;
+        color: var(--panel-accent);
+    }
+
     .timeline {
         display: grid;
         gap: 16px;

@@ -858,21 +858,26 @@ body.sidebar-resizing {
     padding-top: 16px;
 }
 
+.award-line,
+.projects-repository {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
 .projects-recognition,
+.projects-repository {
+    padding-top: 12px;
+    border-top: 1px solid var(--projects-border);
+    color: var(--project-accent);
+}
+
 .projects-repository {
     display: flex;
     align-items: center;
     gap: 7px;
-    margin: 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--projects-border);
-    color: var(--project-accent);
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.55;
-}
-
-.projects-repository {
     text-decoration: underline;
     text-underline-offset: 3px;
 

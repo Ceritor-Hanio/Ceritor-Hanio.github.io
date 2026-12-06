@@ -1,0 +1,10 @@
+{{- $catalogID := .Get 0 -}}
+{{- with .Page.Site.GetPage "/page/projects" -}}
+    {{- range .Params.project_groups -}}
+        {{- range where .projects "catalog_id" $catalogID -}}
+            {{- with .recognition -}}
+                <p class="award-line">{{ . }}</p>
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}

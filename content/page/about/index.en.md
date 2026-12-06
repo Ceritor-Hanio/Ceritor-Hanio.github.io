@@ -54,7 +54,7 @@ comments: false
         <div class="timeline-date">2021.09 - 2024.06</div>
         <h3 class="timeline-title">Shantou Chaoyang Experimental School</h3>
         <div class="timeline-subtitle">Science Track</div>
-        <div class="timeline-desc">Second Prize in Informatics Competition</div>
+        <p class="award-line">Informatics Competition · Second Prize</p>
     </div>
     <div class="timeline-item">
         <div class="timeline-dot"></div>
@@ -75,7 +75,8 @@ comments: false
             <span class="project-tag">Arduino</span>
             <span class="project-tag">Servo Control</span>
         </div>
-        <div class="project-desc">Built a ground station for remote control of onboard robotic arm to grab objects. Team project won CADC National First Prize.</div>
+        <div class="project-desc">Built a ground station for remote control of onboard robotic arm to grab objects.</div>
+        {{< project-award "P002" >}}
     </div>
     <div class="project-card">
         <h3 class="project-title">Online English Speech AI Assessment</h3>

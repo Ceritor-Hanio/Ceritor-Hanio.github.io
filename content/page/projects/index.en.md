@@ -21,25 +21,25 @@ project_groups:
             icon: categories
             description: Designed the system architecture, selected components, and integrated exploration, local planning, and flight control in Gazebo. Demonstrated cooperative exploration and mapping with three simulated UAVs.
             stack: [ROS Noetic, Gazebo, RACER, EGO-Planner, PX4/MAVROS]
-            recognition: Third prize in the 2026 CADC Science and Technology Innovation Evaluation
+            recognition: 2026 CADC · Science and Technology Innovation Evaluation · Third Prize
           - title: Ketong · Classroom Behavior Detection
             catalog_id: P004
             icon: article
             description: Trained the YOLOv8 model and developed the AI service. The service retrieves images from MinIO, matches detections to seats, and reports flagged behavior asynchronously.
             stack: [Python, YOLOv8, MinIO]
-            recognition: Team won a national third prize in the Chinese Collegiate Computing Competition
+            recognition: Chinese Collegiate Computing Competition · National Third Prize (Team)
           - title: Digital Curling Strategy and Training System
             catalog_id: P005
             icon: categories
             description: Developed a curling policy and its training pipeline. The policy takes an 83-dimensional state and predicts speed, lateral offset, and spin. The pipeline supports behavior cloning, PPO, parallel sampling, self-play, and rule-based opponents.
             stack: [Python, PyTorch, BC, PPO]
-            recognition: National third prize in the digital curling event at the 2026 National Collegiate Curling AI Challenge
+            recognition: 2026 National Collegiate Curling AI Challenge · Digital Curling · National Third Prize
           - title: CADC Simulated Search and Rescue · Vision and Arm Control
             catalog_id: P002
             icon: categories
             description: Built the ground-station vision and arm-control workflow. After the operator selects a YOLO detection, the ground station sends its coordinates over serial to an Arduino that controls a three-degree-of-freedom arm for pick-and-place.
             stack: [Python, YOLO, C, Arduino]
-            recognition: Team won first prize in the simulated search and rescue event at CADC 2025
+            recognition: 2025 CADC · Simulated Search and Rescue · First Prize (Team)
           - title: SO101 Tabletop Golf · Club Grasping and Putting
             catalog_id: P003
             icon: categories
@@ -50,7 +50,7 @@ project_groups:
             icon: categories
             description: Training materials cover the GELU, GlobalAvgPool, and QMMCustom operator exercises and include submission packages and reports.
             stack: ["Ascend CANN"]
-            recognition: First place in the campus competition
+            recognition: Ascend CANN Operator Training · Campus Competition · First Place
     - id: research
       title: Research
       projects:
