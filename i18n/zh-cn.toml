@@ -1,4 +1,5 @@
 [article]
+    tableOfContents = "文章目录"
     readingTime = "约 {{ .Count }} 分钟"
 
 [search]
