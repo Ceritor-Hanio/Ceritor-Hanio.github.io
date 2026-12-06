@@ -11,6 +11,7 @@
     --article-code-border: #d9e2ed;
     --article-code-muted: #526275;
     --article-code-keyword: #215da8;
+    --article-code-highlight: color-mix(in srgb, var(--article-code-keyword) 12%, var(--pre-background-color));
     --article-code-name: #11606c;
     --article-code-string: #216440;
     --article-code-number: #69409f;
@@ -26,11 +27,12 @@
 [data-scheme="dark"] .article-page {
     --article-blue: #a6c9ff;
     --article-teal: #91dccf;
-    --pre-background-color: #1c2634;
-    --pre-text-color: #dce7f5;
-    --article-code-border: #38485e;
-    --article-code-muted: #a2b3c8;
+    --pre-background-color: #242426;
+    --pre-text-color: #e5e5e8;
+    --article-code-border: #414145;
+    --article-code-muted: #aaaab0;
     --article-code-keyword: #a0c8ff;
+    --article-code-highlight: color-mix(in srgb, var(--pre-text-color) 8%, var(--pre-background-color));
     --article-code-name: #80d8e2;
     --article-code-string: #a1dbab;
     --article-code-number: #cfb4ff;
@@ -313,7 +315,7 @@
             color: var(--pre-text-color);
 
             .hl {
-                background-color: color-mix(in srgb, var(--article-code-keyword) 12%, var(--pre-background-color));
+                background-color: var(--article-code-highlight);
             }
 
             :is(.ln, .lnt, .c, .c1, .ch, .cm, .cp, .cpf, .cs, .gu) {
