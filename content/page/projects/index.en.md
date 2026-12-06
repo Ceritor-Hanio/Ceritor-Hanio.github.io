@@ -27,7 +27,7 @@ project_groups:
             icon: article
             description: Trained the YOLOv8 model and developed the AI service. The service retrieves images from MinIO, matches detections to seats, and reports flagged behavior asynchronously.
             stack: [Python, YOLOv8, MinIO]
-            recognition: Chinese Collegiate Computing Competition · National Third Prize (Team)
+            recognition: 2026 Chinese Collegiate Computing Competition · National Third Prize (Team)
           - title: Digital Curling Strategy and Training System
             catalog_id: P005
             icon: categories

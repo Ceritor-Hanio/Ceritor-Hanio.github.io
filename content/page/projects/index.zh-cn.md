@@ -27,7 +27,7 @@ project_groups:
             icon: article
             description: 负责 YOLOv8 模型训练和 AI 服务开发。服务从 MinIO 读取图片进行推理，将检测结果匹配到座位并异步上报异常。
             stack: [Python, YOLOv8, MinIO]
-            recognition: 中国大学生计算机设计大赛 · 全国三等奖（团队）
+            recognition: 2026 年中国大学生计算机设计大赛 · 全国三等奖（团队）
           - title: 数字冰壶策略学习与对战系统
             catalog_id: P005
             icon: categories
