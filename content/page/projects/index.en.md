@@ -18,6 +18,7 @@ project_groups:
             icon: categories
             description: Designed the system architecture, selected components, and integrated exploration, local planning, and flight control in Gazebo. Demonstrated cooperative exploration and mapping with three simulated UAVs.
             stack: [ROS Noetic, Gazebo, RACER, EGO-Planner, PX4/MAVROS]
+            recognition: Third prize in the 2026 CADC Science and Technology Innovation Evaluation
           - title: Ketong · Classroom Behavior Detection
             icon: article
             description: Trained the YOLOv8 model and developed the AI service. The service retrieves images from MinIO, matches detections to seats, and reports flagged behavior asynchronously.

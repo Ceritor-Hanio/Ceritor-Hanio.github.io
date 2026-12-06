@@ -18,6 +18,7 @@ project_groups:
             icon: categories
             description: 负责整体架构、组件选型和系统集成。在 Gazebo 中串联探索、局部规划和飞控组件，演示三架无人机的协同探索与建图。
             stack: [ROS Noetic, Gazebo, RACER, EGO-Planner, PX4/MAVROS]
+            recognition: 2026 年 CADC 科技创新评比三等奖
           - title: 课瞳 · 课堂异常行为检测
             icon: article
             description: 负责 YOLOv8 模型训练和 AI 服务开发。服务从 MinIO 读取图片进行推理，将检测结果匹配到座位并异步上报异常。
