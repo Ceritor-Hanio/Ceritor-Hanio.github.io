@@ -4,8 +4,14 @@
     --article-rule: color-mix(in srgb, var(--card-text-color-main) 14%, var(--card-background));
     --article-tint: color-mix(in srgb, var(--article-blue) 8%, var(--card-background));
     --article-inset: clamp(16px, 3.2vw, 44px);
-    --article-measure: 82rem;
-    --article-width: 96rem;
+    --article-measure: 90rem;
+    --article-width: 106rem;
+
+    @include respond(lg) {
+        .main-container {
+            column-gap: clamp(20px, 2.1vw, 32px);
+        }
+    }
 }
 
 [data-scheme="dark"] .article-page {
@@ -66,10 +72,7 @@
         }
 
         .article-subtitle {
-            max-width: 66ch;
-            color: #dceaf6;
-            font-size: clamp(1.45rem, calc(1vw + 0.65rem), 1.8rem);
-            line-height: 1.5;
+            display: none;
         }
 
         .article-meta {
@@ -312,7 +315,7 @@
 .article-page {
     .container.extended .right-sidebar,
     .container.compact .right-sidebar {
-        --right-sidebar-max-width: clamp(214px, 20vw, 285px);
+        --right-sidebar-max-width: clamp(208px, 18vw, 250px);
         max-width: 28vw;
     }
 
