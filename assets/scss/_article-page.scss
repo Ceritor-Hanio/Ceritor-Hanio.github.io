@@ -6,16 +6,18 @@
     --article-inset: clamp(16px, 3.2vw, 44px);
     --article-measure: 90rem;
     --article-width: 106rem;
-    --pre-background-color: #f3f6fa;
-    --pre-text-color: #243347;
-    --article-code-border: #d9e2ed;
-    --article-code-muted: #526275;
-    --article-code-keyword: #215da8;
-    --article-code-highlight: color-mix(in srgb, var(--article-code-keyword) 12%, var(--pre-background-color));
-    --article-code-name: #11606c;
-    --article-code-string: #216440;
-    --article-code-number: #69409f;
-    --article-code-operator: #a03464;
+    --code-background-color: #e1e1e1;
+    --code-text-color: #303030;
+    --pre-background-color: var(--code-background-color);
+    --pre-text-color: var(--code-text-color);
+    --article-code-border: #cdcdcd;
+    --article-code-muted: #4f5864;
+    --article-code-keyword: #164d97;
+    --article-code-highlight: color-mix(in srgb, var(--article-code-keyword) 8%, var(--code-background-color));
+    --article-code-name: #075463;
+    --article-code-string: #205a34;
+    --article-code-number: #60328e;
+    --article-code-operator: #902653;
 
     @include respond(lg) {
         .main-container {
@@ -27,8 +29,8 @@
 [data-scheme="dark"] .article-page {
     --article-blue: #a6c9ff;
     --article-teal: #91dccf;
-    --pre-background-color: #242426;
-    --pre-text-color: #e5e5e8;
+    --code-background-color: #242426;
+    --code-text-color: #e5e5e8;
     --article-code-border: #414145;
     --article-code-muted: #aaaab0;
     --article-code-keyword: #a0c8ff;
@@ -324,9 +326,10 @@
 
             :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .no) {
                 color: var(--article-code-keyword);
+                font-weight: 600;
             }
 
-            :is(.na, .nc, .nd, .ne, .nf, .nx, .gi) {
+            :is(.na, .nb, .bp, .nc, .nd, .ne, .nf, .nx, .nv, .vc, .vg, .vi, .vm, .gi) {
                 color: var(--article-code-name);
             }
 
@@ -342,7 +345,7 @@
                 color: var(--article-code-operator);
             }
 
-            :is(.n, .nb, .bp, .ni, .fm, .nl, .nn, .py, .nv, .vc, .vg, .vi, .vm, .p) {
+            :is(.n, .ni, .fm, .nl, .nn, .py, .p) {
                 color: var(--pre-text-color);
             }
         }
