@@ -15,3 +15,7 @@ darkMode = "深色模式"
 
 [widget.tagCloud]
     title = "标签"
+
+[article.codeblock]
+copy = "复制"
+copied = "已复制"

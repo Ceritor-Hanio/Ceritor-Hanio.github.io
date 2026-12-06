@@ -240,19 +240,27 @@
         }
 
         // Chroma emits its own table when line numbers are enabled.
-        .highlight, pre:not(.chroma) {
+        .highlight, pre:not(.highlight pre) {
             max-width: 100%;
-            border-radius: 10px;
-        }
-
-        .highlight, pre:not(.chroma) {
-            padding: 12px 14px;
+            margin-block: 0.8em;
+            padding: 6px 10px;
+            border-radius: 8px;
             font-size: 0.86em;
         }
 
+        pre {
+            line-height: 1.35;
+        }
+
         .highlight {
-            padding-block-start: 43px;
             border: 1px solid var(--article-rule);
+
+            &:has(> .copyCodeButton) {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: start;
+                column-gap: 8px;
+            }
 
             pre {
                 padding: 0;
@@ -265,12 +273,13 @@
             }
 
             .copyCodeButton {
-                top: 8px;
-                right: 8px;
-                padding: 5px 10px;
+                position: static;
+                padding: 1px 6px;
                 border: 1px solid var(--article-rule);
-                border-radius: 6px;
-                font-size: 1.2rem;
+                border-radius: 5px;
+                font-size: 1.15rem;
+                line-height: 1.35;
+                white-space: nowrap;
                 opacity: 1;
             }
         }
