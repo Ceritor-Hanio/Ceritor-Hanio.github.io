@@ -1,0 +1,141 @@
+{{ define "body-class" }}article-page template-project-detail{{ end }}
+
+{{ define "main" }}
+    {{- $zh := eq .Language.Lang "zh-cn" -}}
+    {{- $projectsPage := .Site.GetPage "/page/projects" -}}
+    {{- $groupId := .Params.project_group -}}
+    {{- $backUrl := cond $zh "/projects/" "/en/projects/" -}}\r\n    {{- with $projectsPage -}}{{- $backUrl = .RelPermalink -}}{{- end -}}
+    {{- $groupUrl := cond (ne $groupId "") (printf "%s#projects-%s" $backUrl $groupId) $backUrl -}}
+
+    {{- /* Build ordered list of project detail pages matching the Projects overview page */ -}}
+    {{- $orderedSlugs := slice -}}
+    {{- if $projectsPage -}}
+        {{- range $projectsPage.Params.project_groups -}}
+            {{- range .projects -}}
+                {{- with .detail -}}
+                    {{- $orderedSlugs = $orderedSlugs | append . -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $prevPage := false -}}
+    {{- $nextPage := false -}}
+    {{- $currentSlug := .Slug -}}
+    {{- range $idx, $slug := $orderedSlugs -}}
+        {{- if eq $slug $currentSlug -}}
+            {{- if gt $idx 0 -}}
+                {{- $prevSlug := index $orderedSlugs (sub $idx 1) -}}
+                {{- $prevPage = $.Site.GetPage (printf "/project/%s" $prevSlug) -}}
+            {{- end -}}
+            {{- if lt (add $idx 1) (len $orderedSlugs) -}}
+                {{- $nextSlug := index $orderedSlugs (add $idx 1) -}}
+                {{- $nextPage = $.Site.GetPage (printf "/project/%s" $nextSlug) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+
+    <article class="main-article project-detail-article">
+        <header class="article-header project-detail-header">
+            <div class="article-details">
+                <div class="project-detail-topbar">
+                    <a class="project-detail-back" href="{{ $backUrl }}">
+                        <span aria-hidden="true">{{ partial "helper/icon" "chevron-left" }}</span>
+                        {{ cond $zh "返回项目列表" "Back to Projects" }}
+                    </a>
+                    {{- with .Params.project_group_label -}}
+                        <a class="project-detail-category" href="{{ $groupUrl }}">{{ . }}</a>
+                    {{- end -}}
+                </div>
+
+                <div class="article-title-wrapper">
+                    <h1 class="article-title">{{ .Title }}</h1>
+                    {{- with .Params.summary -}}
+                        <p class="project-detail-summary">{{ . }}</p>
+                    {{- end -}}
+                </div>
+
+                <div class="project-detail-meta">
+                    {{- with .Params.period -}}
+                        <span class="project-detail-meta-item">
+                            <strong>{{ cond $zh "时间" "Period" }}</strong>
+                            <span>{{ . }}</span>
+                        </span>
+                    {{- end -}}
+                    {{- with .Params.role -}}
+                        <span class="project-detail-meta-item">
+                            <strong>{{ cond $zh "角色" "Role" }}</strong>
+                            <span>{{ . }}</span>
+                        </span>
+                    {{- end -}}
+                    {{- with .Params.status -}}
+                        <span class="project-detail-meta-item">
+                            <strong>{{ cond $zh "状态" "Status" }}</strong>
+                            <span>{{ . }}</span>
+                        </span>
+                    {{- end -}}
+                </div>
+
+                {{- with .Params.recognition -}}
+                    <p class="award-line project-detail-award">{{ . }}</p>
+                {{- end -}}
+
+                {{- if or .Params.stack .Params.tags .Params.repository -}}
+                    <div class="project-detail-chips">
+                        {{- with .Params.stack -}}
+                            <ul class="project-detail-stack" role="list" aria-label="{{ cond $zh "技术栈" "Tech stack" }}">
+                                {{- range . -}}
+                                    <li>{{ . }}</li>
+                                {{- end -}}
+                            </ul>
+                        {{- end -}}
+                        {{- with .Params.tags -}}
+                            <ul class="project-detail-tags" role="list" aria-label="{{ cond $zh "标签" "Tags" }}">
+                                {{- range . -}}
+                                    <li>#{{ . }}</li>
+                                {{- end -}}
+                            </ul>
+                        {{- end -}}
+                        {{- with .Params.repository -}}
+                            <a class="project-detail-repo" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                                <span aria-hidden="true">{{ partial "helper/icon" "brand-github" }}</span>
+                                {{ $.Params.repository_label | default (cond $zh "查看仓库" "View repository") }}
+                            </a>
+                        {{- end -}}
+                    </div>
+                {{- end -}}
+            </div>
+        </header>
+
+        <section class="article-content">
+            {{ .Content }}
+        </section>
+
+        {{- if or $prevPage $nextPage -}}
+            <nav class="project-detail-pager" aria-label="{{ cond $zh "项目导航" "Project navigation" }}">
+                {{- if $prevPage -}}
+                    <a class="project-detail-pager-link is-prev" href="{{ $prevPage.RelPermalink }}">
+                        <span class="project-detail-pager-label">{{ cond $zh "上一个项目" "Previous project" }}</span>
+                        <span class="project-detail-pager-title">{{ $prevPage.Title }}</span>
+                    </a>
+                {{- else -}}
+                    <span></span>
+                {{- end -}}
+                {{- if $nextPage -}}
+                    <a class="project-detail-pager-link is-next" href="{{ $nextPage.RelPermalink }}">
+                        <span class="project-detail-pager-label">{{ cond $zh "下一个项目" "Next project" }}</span>
+                        <span class="project-detail-pager-title">{{ $nextPage.Title }}</span>
+                    </a>
+                {{- end -}}
+            </nav>
+        {{- end -}}
+    </article>
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{- if ge (len .TableOfContents) 33 -}}
+        {{- .Scratch.Set "TOCEnabled" true -}}
+        {{ partial "sidebar/right.html" (dict "Context" . "Scope" "page") }}
+    {{- end -}}
+{{ end }}

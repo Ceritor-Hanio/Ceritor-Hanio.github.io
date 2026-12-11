@@ -6,6 +6,7 @@
 {{ end }}
 
 {{ define "main" }}
+    {{- $zh := eq .Language.Lang "zh-cn" -}}
     {{- $groups := .Params.project_groups -}}
     <div class="projects-page">
         <header class="projects-hero">
@@ -36,9 +37,19 @@
                 {{- end }}
                 <div class="projects-grid">
                     {{- range $project := .projects }}
+                        {{- $detailPage := false -}}
+                        {{- with .detail -}}
+                            {{- $detailPage = $.Site.GetPage (printf "/project/%s" .) -}}
+                        {{- end -}}
                         <article class="projects-card"{{ with .tags }} data-project-tags="{{ delimit . "|" }}"{{ end }}>
                             <span class="projects-card-icon" aria-hidden="true">{{ partial "helper/icon" .icon }}</span>
-                            <h3>{{ .title }}</h3>
+                            <h3>
+                                {{- if $detailPage -}}
+                                    <a class="projects-card-title-link" href="{{ $detailPage.RelPermalink }}">{{ .title }}</a>
+                                {{- else -}}
+                                    {{ .title }}
+                                {{- end -}}
+                            </h3>
                             {{- with .tags }}
                                 <ul class="projects-stack projects-tags" role="list">
                                     {{- range . }}
@@ -56,16 +67,26 @@
                                 </ul>
                             {{- end }}
 
-                            {{- if or .recognition .repository }}
+                            {{- if or .recognition .repository $detailPage }}
                                 <footer class="projects-card-footer">
                                     {{- with .recognition }}
                                         <p class="award-line projects-recognition">{{ . }}</p>
                                     {{- end }}
-                                    {{- with .repository }}
-                                        <a href="{{ . }}" class="projects-repository">
-                                            <span aria-hidden="true">{{ partial "helper/icon" "brand-github" }}</span>
-                                            {{ $project.repository_label }}
-                                        </a>
+                                    {{- if or $detailPage .repository }}
+                                        <div class="projects-card-actions">
+                                            {{- if $detailPage }}
+                                                <a href="{{ $detailPage.RelPermalink }}" class="projects-detail-link">
+                                                    {{ cond $zh "查看详情" "View details" }}
+                                                    <span aria-hidden="true">{{ partial "helper/icon" "chevron-right" }}</span>
+                                                </a>
+                                            {{- end }}
+                                            {{- with .repository }}
+                                                <a href="{{ . }}" class="projects-repository">
+                                                    <span aria-hidden="true">{{ partial "helper/icon" "brand-github" }}</span>
+                                                    {{ $project.repository_label }}
+                                                </a>
+                                            {{- end }}
+                                        </div>
                                     {{- end }}
                                 </footer>
                             {{- end }}
