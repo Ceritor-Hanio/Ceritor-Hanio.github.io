@@ -50,37 +50,44 @@
     {{- end }}
 
     {{- with $news }}
-        <section class="home-section home-news" aria-labelledby="home-news-title">
-            <div class="home-section-head">
-                <h2 id="home-news-title">{{ .title }}</h2>
-            </div>
-            <ol class="home-news-list" role="list">
-                {{- range .items }}
-                    {{- $itemPage := false -}}
-                    {{- with .project -}}
-                        {{- $itemPage = $.Site.GetPage (printf "/project/%s" .) -}}
-                    {{- end -}}
-                    {{- $tagClass := "default" -}}
-                    {{- if or (eq .tag "获奖") (eq .tag "Award") -}}
-                        {{- $tagClass = "award" -}}
-                    {{- else if or (eq .tag "研究") (eq .tag "Research") -}}
-                        {{- $tagClass = "research" -}}
-                    {{- else if or (eq .tag "实验") (eq .tag "Experiment") -}}
-                        {{- $tagClass = "experiment" -}}
-                    {{- end -}}
-                    <li class="home-news-item">
-                        <time class="home-news-date">{{ .date }}</time>
-                        <span class="home-news-badge home-news-badge--{{ $tagClass }}">{{ .tag }}</span>
-                        <div class="home-news-body">
-                            <span>{{ .text }}</span>
-                            {{- if $itemPage }}
-                                <a class="home-news-link" href="{{ $itemPage.RelPermalink }}">→</a>
-                            {{- end }}
-                        </div>
-                    </li>
-                {{- end }}
-            </ol>
-        </section>
+        {{- $allowedNewsTags := slice "获奖" "发表" "论文" "Award" "Publication" "Paper" -}}
+        {{- $visibleNews := slice -}}
+        {{- range .items -}}
+            {{- if and (not .hidden) (in $allowedNewsTags .tag) -}}
+                {{- $visibleNews = $visibleNews | append . -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if gt (len $visibleNews) 0 }}
+            <section class="home-section home-news" aria-labelledby="home-news-title">
+                <div class="home-section-head">
+                    <h2 id="home-news-title">{{ .title }}</h2>
+                </div>
+                <ol class="home-news-list" role="list">
+                    {{- range $visibleNews }}
+                        {{- $itemPage := false -}}
+                        {{- with .project -}}
+                            {{- $itemPage = $.Site.GetPage (printf "/project/%s" .) -}}
+                        {{- end -}}
+                        {{- $tagClass := "default" -}}
+                        {{- if or (eq .tag "获奖") (eq .tag "Award") -}}
+                            {{- $tagClass = "award" -}}
+                        {{- else if or (eq .tag "发表") (eq .tag "论文") (eq .tag "Publication") (eq .tag "Paper") -}}
+                            {{- $tagClass = "publication" -}}
+                        {{- end -}}
+                        <li class="home-news-item">
+                            <time class="home-news-date">{{ .date }}</time>
+                            <span class="home-news-badge home-news-badge--{{ $tagClass }}">{{ .tag }}</span>
+                            <div class="home-news-body">
+                                <span>{{ .text }}</span>
+                                {{- if $itemPage }}
+                                    <a class="home-news-link" href="{{ $itemPage.RelPermalink }}">→</a>
+                                {{- end }}
+                            </div>
+                        </li>
+                    {{- end }}
+                </ol>
+            </section>
+        {{- end }}
     {{- end }}
 
     {{- with $education }}
