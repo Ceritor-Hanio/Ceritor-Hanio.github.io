@@ -11,56 +11,40 @@
 <div class="academic-home">
     {{- with $profile }}
         <header class="home-profile">
-            <div class="home-profile-main">
-                <div class="home-profile-heading">
-                    <h1 class="home-profile-name">{{ .name }}</h1>
-                    <p class="home-profile-role">{{ .role }}</p>
-                </div>
+            {{- with .role }}
+                <h1 class="home-profile-role">{{ . }}</h1>
+            {{- end }}
 
-                <p class="home-profile-bio">{{ .bio }}</p>
+            <p class="home-profile-bio">{{ .bio }}</p>
 
-                <div class="home-interest-box">
-                    <span class="home-interest-label">{{ .interest_label }}</span>
-                    <p class="home-interest-statement">{{ .interest_statement }}</p>
-                </div>
-
-                {{- with .topics }}
-                    <ul class="home-topic-list" role="list">
-                        {{- range . }}
-                            <li>{{ . }}</li>
-                        {{- end }}
-                    </ul>
-                {{- end }}
-
-                {{- with .links }}
-                    <nav class="home-quick-links" aria-label="Quick links">
-                        {{- if $projectsPage }}
-                            <a class="home-link-btn home-link-btn--primary" href="{{ $projectsPage.RelPermalink }}">{{ .projects }}</a>
-                        {{- end }}
-                        {{- if $blogPage }}
-                            <a class="home-link-btn" href="{{ $blogPage.RelPermalink }}">{{ .blog }}</a>
-                        {{- end }}
-                        {{- if $archivesPage }}
-                            <a class="home-link-btn" href="{{ $archivesPage.RelPermalink }}">{{ .archives }}</a>
-                        {{- end }}
-                        {{- with .github_url }}
-                            <a class="home-link-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.profile.links.github_label }}</a>
-                        {{- end }}
-                    </nav>
-                {{- end }}
+            <div class="home-interest-box">
+                <span class="home-interest-label">{{ .interest_label }}</span>
+                <p class="home-interest-statement">{{ .interest_statement }}</p>
             </div>
 
-            {{- with $.Site.Params.sidebar.avatar }}
-                {{- $avatar := resources.Get . -}}
-                {{- if $avatar }}
-                    {{- $avatarImg := $avatar.Fill "280x280 Center" -}}
-                    <figure class="home-profile-figure">
-                        <img src="{{ $avatarImg.RelPermalink }}" width="{{ $avatarImg.Width }}" height="{{ $avatarImg.Height }}" alt="{{ $profile.name }}" loading="eager">
-                        {{- with $profile.period }}
-                            <figcaption>{{ . }}</figcaption>
-                        {{- end }}
-                    </figure>
-                {{- end }}
+            {{- with .topics }}
+                <ul class="home-topic-list" role="list">
+                    {{- range . }}
+                        <li>{{ . }}</li>
+                    {{- end }}
+                </ul>
+            {{- end }}
+
+            {{- with .links }}
+                <nav class="home-quick-links" aria-label="Quick links">
+                    {{- if $projectsPage }}
+                        <a class="home-link-btn home-link-btn--primary" href="{{ $projectsPage.RelPermalink }}">{{ .projects }}</a>
+                    {{- end }}
+                    {{- if $blogPage }}
+                        <a class="home-link-btn" href="{{ $blogPage.RelPermalink }}">{{ .blog }}</a>
+                    {{- end }}
+                    {{- if $archivesPage }}
+                        <a class="home-link-btn" href="{{ $archivesPage.RelPermalink }}">{{ .archives }}</a>
+                    {{- end }}
+                    {{- with .github_url }}
+                        <a class="home-link-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.profile.links.github_label }}</a>
+                    {{- end }}
+                </nav>
             {{- end }}
         </header>
     {{- end }}
