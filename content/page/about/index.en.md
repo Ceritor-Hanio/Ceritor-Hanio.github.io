@@ -1,176 +1,101 @@
 ---
 title: About
+description: Academic homepage of Ceritor Hanio, undergraduate in Artificial Intelligence at Harbin Institute of Technology
 layout: about
 menu:
-    main: 
+    main:
         weight: 1
         params:
             icon: home
-
 comments: false
+profile:
+    name: Ceritor Hanio
+    role: Undergraduate in Artificial Intelligence · Harbin Institute of Technology
+    period: 2024.09 – Present
+    bio: I am an undergraduate student majoring in Artificial Intelligence at Harbin Institute of Technology. My recent work spans multimodal vision and generated-image forensics, embodied AI and multi-UAV cooperative systems, reinforcement learning, and LLM post-training, alongside practical AI engineering tools.
+    interest_label: Research Interests
+    interest_statement: Deeply interested in all forms of artificial intelligence that enhance human productivity.
+    topics:
+        - Multimodal Vision & Image Forensics
+        - Embodied AI & Multi-UAV Robotics
+        - Reinforcement Learning & LLM Post-Training
+        - AI Engineering & Productivity Tools
+    links:
+        projects: Projects
+        blog: Blog
+        archives: Archives
+        github_url: https://github.com/Ceritor-Hanio
+        github_label: GitHub
+news:
+    title: News
+    items:
+        - date: "2026.12"
+          tag: Experiment
+          text: Completed LoRA SFT and GRPO post-training experiments on Qwen3-0.6B for multi-turn Wordle tool calling, evaluated across four model variants on a 120-word held-out set.
+          project: qwen-wordle-posttrain
+        - date: "2026.11–12"
+          tag: Research
+          text: Advanced controlled rationale comparison, image-text swap, and layer activation patching experiments on frozen FakeVLM for generated-image forensics.
+          project: generated-image-forensics-rationales
+        - date: "2026.10"
+          tag: Award
+          text: "CADC Multi-UAV Cooperative Exploration and Mapping received 2026 CADC · Science and Technology Innovation Evaluation · Third Prize."
+          project: cadc-multi-uav-exploration
+        - date: "2026.06"
+          tag: Award
+          text: "Ketong · Classroom Behavior Detection received 2026 Chinese Collegiate Computing Competition · National Third Prize (Team)."
+          project: ketong-classroom-anomaly-detection
+        - date: "2026"
+          tag: Award
+          text: "Digital Curling Strategy and Training System received 2026 National Collegiate Curling AI Challenge · Digital Curling · National Third Prize."
+          project: digital-curling-rl
+        - date: "2026"
+          tag: Award
+          text: "Ascend CANN Operator Training received Ascend CANN Operator Training · Campus Competition · First Place."
+          project: ascend-cann-operators
+        - date: "2026.02"
+          tag: Hackathon
+          text: "Competed in the Tropic of Cancer Hackathon with SO101 Tabletop Golf, collecting 100 dual-camera putting demonstrations and deploying an ACT policy on a physical SO101 arm."
+          project: so101-tabletop-golf
+        - date: "2025.10"
+          tag: Award
+          text: "CADC Simulated Search and Rescue · Vision and Arm Control received 2025 CADC · Simulated Search and Rescue · First Prize (Team)."
+          project: cadc-simulated-rescue
+education:
+    title: Education
+    items:
+        - period: "2024.09 – Present"
+          institution: Harbin Institute of Technology
+          detail: Artificial Intelligence · Bachelor's Degree
+        - period: "2021.09 – 2024.06"
+          institution: Shantou Chaoyang Experimental School
+          detail: Science Track
+          award: Informatics Competition · Second Prize
+selected_projects:
+    title: Selected Research & Projects
+    all_label: View all projects
+    detail_label: Details
+    slugs:
+        - generated-image-forensics-rationales
+        - qwen-wordle-posttrain
+        - cadc-multi-uav-exploration
+        - digital-curling-rl
+        - so101-tabletop-golf
+        - ketong-classroom-anomaly-detection
+tech_stack:
+    title: Technical Stack
+    groups:
+        - name: Languages
+          items: [Python, C, C++, Go, TypeScript, JavaScript, Java]
+        - name: AI & Machine Learning
+          items: [PyTorch, YOLOv8, OpenCV, LeRobot, ACT, PPO, BC, LoRA / GRPO, Ascend CANN]
+        - name: Robotics & Simulation
+          items: [ROS / ROS 2, Gazebo, PX4 / MAVROS, RACER, EGO-Planner, SO101, Arduino]
+        - name: Systems & Engineering
+          items: [Linux, Docker, Git, React, Next.js, Vue, FastAPI, WebSocket, MySQL, Redis, MinIO]
+recent_posts:
+    title: Recent Writing
+    all_label: Browse Blog
+    archives_label: Archives
+    empty_text: Technical notes are currently written in Chinese. Visit the Chinese blog or archives to browse all posts.
 ---
-
-<div class="resume-container">
-
-<!-- Personal Traits -->
-<section class="resume-section traits">
-<h2 class="section-title">🎯 Personal Traits</h2>
-<div class="traits-container">
-    <div class="trait-card">
-        <div class="trait-icon">💡</div>
-        <h3 class="trait-title">Innovative Thinking</h3>
-        <div class="trait-desc">Skilled at identifying problems and proposing innovative solutions with strong independent thinking ability</div>
-    </div>
-    <div class="trait-card">
-        <div class="trait-icon">🤝</div>
-        <h3 class="trait-title">Team Collaboration</h3>
-        <div class="trait-desc">Excellent communication and coordination skills, able to work efficiently with team members</div>
-    </div>
-    <div class="trait-card">
-        <div class="trait-icon">📚</div>
-        <h3 class="trait-title">Continuous Learning</h3>
-        <div class="trait-desc">Passionate about new technologies, proactively learning cutting-edge knowledge and applying it to practice</div>
-    </div>
-    <div class="trait-card">
-        <div class="trait-icon">⚡</div>
-        <h3 class="trait-title">Strong Execution</h3>
-        <div class="trait-desc">Goal-oriented, able to efficiently drive project progress and deliver high-quality results on time</div>
-    </div>
-</div>
-</section>
-
-<!-- Education -->
-<section class="resume-section education">
-<h2 class="section-title">🎓 Education</h2>
-<div class="timeline">
-    <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">2024.09 - Present</div>
-        <h3 class="timeline-title">Harbin Institute of Technology</h3>
-        <div class="timeline-subtitle">Artificial Intelligence · Bachelor's Degree</div>
-    </div>
-    <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">2021.09 - 2024.06</div>
-        <h3 class="timeline-title">Shantou Chaoyang Experimental School</h3>
-        <div class="timeline-subtitle">Science Track</div>
-        <p class="award-line">Informatics Competition · Second Prize</p>
-    </div>
-    <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">2018.09 - 2021.06</div>
-        <h3 class="timeline-title">Shantou Chaoyang Experimental Middle School</h3>
-    </div>
-</div>
-</section>
-
-<!-- Projects -->
-<section class="resume-section projects">
-<div class="resume-section-heading"><h2 class="section-title">💼 Projects</h2><a class="resume-project-link" href="{{< relref "/page/projects" >}}">View all projects</a></div>
-<div class="resume-project-grid">
-    <div class="project-card">
-        <h3 class="project-title">UAV Robotic Arm Remote Control</h3>
-        <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Arduino</span>
-            <span class="project-tag">Servo Control</span>
-        </div>
-        <div class="project-desc">Built a ground station for remote control of onboard robotic arm to grab objects.</div>
-        {{< project-award "P002" >}}
-    </div>
-    <div class="project-card">
-        <h3 class="project-title">Online English Speech AI Assessment</h3>
-        <div class="project-tags">
-            <span class="project-tag">Go</span>
-            <span class="project-tag">Nginx</span>
-            <span class="project-tag">WebSocket</span>
-        </div>
-        <div class="project-desc">Built complete frontend and backend web application, configured and deployed iFlytek API for real-time voice assessment.</div>
-    </div>
-    <div class="project-card">
-        <h3 class="project-title">Personal Blog System</h3>
-        <div class="project-tags">
-            <span class="project-tag">Hugo</span>
-            <span class="project-tag">Go</span>
-            <span class="project-tag">GitHub Pages</span>
-        </div>
-        <div class="project-desc">Personal blog built with Hugo static site generator, supporting Markdown writing, code highlighting, and dark mode.</div>
-        <a href="https://github.com/Ceritor-Hanio/Ceritor-Hanio.github.io" class="project-link">View Project →</a>
-    </div>
-</div>
-</section>
-
-<!-- Tech Stack -->
-<section class="resume-section skills">
-<h2 class="section-title">🛠️ Tech Stack</h2>
-<div class="skills-container">
-    <div class="skill-category">
-        <h3 class="skill-category-title">Programming Languages</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C</span>
-            <span class="skill-tag">C++</span>
-            <span class="skill-tag">Go</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">Java</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">Machine Learning &amp; Computer Vision</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">YOLOv8</span>
-            <span class="skill-tag">OpenCV</span>
-            <span class="skill-tag">LeRobot</span>
-            <span class="skill-tag">ACT</span>
-            <span class="skill-tag">PPO</span>
-            <span class="skill-tag">Behavior Cloning (BC)</span>
-            <span class="skill-tag">Ascend CANN</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">Robotics &amp; Simulation</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">ROS / ROS 2</span>
-            <span class="skill-tag">Gazebo</span>
-            <span class="skill-tag">PX4 / MAVROS</span>
-            <span class="skill-tag">RACER</span>
-            <span class="skill-tag">EGO-Planner</span>
-            <span class="skill-tag">Arduino</span>
-            <span class="skill-tag">SO101</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">Frontend</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Vue</span>
-            <span class="skill-tag">Next.js</span>
-            <span class="skill-tag">Tailwind CSS</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">Backend &amp; Data Storage</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">WebSocket</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">Redis</span>
-            <span class="skill-tag">MinIO</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">Development &amp; Deployment</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Hugo</span>
-            <span class="skill-tag">GitHub Pages</span>
-        </div>
-    </div>
-</div>
-</section>
-
-</div>

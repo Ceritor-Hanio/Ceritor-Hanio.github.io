@@ -1,176 +1,101 @@
 ---
 title: About
+description: 哈尔滨工业大学人工智能专业本科生个人学术主页
 layout: about
 menu:
-    main: 
+    main:
         weight: 1
         params:
             icon: home
-
 comments: false
+profile:
+    name: Ceritor Hanio
+    role: 哈尔滨工业大学 · 人工智能专业 · 本科生
+    period: 2024.09 – 至今
+    bio: 就读于哈尔滨工业大学人工智能专业。平时的探索与实践主要围绕多模态视觉与生成图像鉴伪、具身智能与多无人机协同、强化学习及大模型后训练展开，同时也关注能够切实服务研究与开发的 AI 工程工具。
+    interest_label: 学术兴趣
+    interest_statement: 对一切能够提升人类生产力的人工智能都抱有浓烈兴趣。
+    topics:
+        - 多模态视觉与生成图像鉴伪
+        - 具身智能与多机协同
+        - 强化学习与大模型后训练
+        - AI 工程与效率工具
+    links:
+        projects: 项目库
+        blog: 技术博客
+        archives: 文章归档
+        github_url: https://github.com/Ceritor-Hanio
+        github_label: GitHub
+news:
+    title: News · 动态
+    items:
+        - date: "2026.12"
+          tag: 实验
+          text: 完成基于 Qwen3-0.6B 的 Wordle 多轮工具调用后训练实验（LoRA SFT 与 GRPO），并在 120 词留出测试集上完成四组模型对照评测。
+          project: qwen-wordle-posttrain
+        - date: "2026.11–12"
+          tag: 研究
+          text: 推进「生成图像鉴伪 · 同图不同理由对照」探索研究，在冻结参数 FakeVLM 上完成多组理由对照、图文错配交换与层间激活修补实验。
+          project: generated-image-forensics-rationales
+        - date: "2026.10"
+          tag: 获奖
+          text: 「CADC 多无人机协同探索与建图」获得 2026 年 CADC · 科技创新评比 · 三等奖。
+          project: cadc-multi-uav-exploration
+        - date: "2026.06"
+          tag: 获奖
+          text: 「课瞳 · 课堂异常行为检测」获得 2026 年中国大学生计算机设计大赛 · 全国三等奖（团队）。
+          project: ketong-classroom-anomaly-detection
+        - date: "2026"
+          tag: 获奖
+          text: 「数字冰壶策略学习与对战系统」获得 2026 年全国大学生冰壶人工智能挑战赛 · 数字冰壶项目 · 全国三等奖。
+          project: digital-curling-rl
+        - date: "2026"
+          tag: 获奖
+          text: 「昇腾 CANN 算子实训」获得 昇腾 CANN 算子实训 · 校内赛 · 第一名。
+          project: ascend-cann-operators
+        - date: "2026.02"
+          tag: 竞赛
+          text: 参加北回归线黑客松，完成「SO101 桌上高尔夫 · 球杆抓取与击球」双相机演示采集、ACT 策略训练与真机部署。
+          project: so101-tabletop-golf
+        - date: "2025.10"
+          tag: 获奖
+          text: 「CADC 模拟搜救 · 视觉与机械臂控制」获得 2025 年 CADC · 模拟搜救赛项 · 一等奖（团队）。
+          project: cadc-simulated-rescue
+education:
+    title: 教育经历
+    items:
+        - period: "2024.09 – 至今"
+          institution: 哈尔滨工业大学
+          detail: 人工智能专业 · 本科
+        - period: "2021.09 – 2024.06"
+          institution: 汕头市潮阳实验学校
+          detail: 理科方向
+          award: 信息竞赛 · 二等奖
+selected_projects:
+    title: 代表研究与项目
+    all_label: 查看全部项目
+    detail_label: 详情
+    slugs:
+        - generated-image-forensics-rationales
+        - qwen-wordle-posttrain
+        - cadc-multi-uav-exploration
+        - digital-curling-rl
+        - so101-tabletop-golf
+        - ketong-classroom-anomaly-detection
+tech_stack:
+    title: 技术栈
+    groups:
+        - name: 编程语言
+          items: [Python, C, C++, Go, TypeScript, JavaScript, Java]
+        - name: AI 与机器学习
+          items: [PyTorch, YOLOv8, OpenCV, LeRobot, ACT, PPO, BC, LoRA / GRPO, 昇腾 CANN]
+        - name: 机器人与仿真
+          items: [ROS / ROS 2, Gazebo, PX4 / MAVROS, RACER, EGO-Planner, SO101, Arduino]
+        - name: 系统与工程
+          items: [Linux, Docker, Git, React, Next.js, Vue, FastAPI, WebSocket, MySQL, Redis, MinIO]
+recent_posts:
+    title: 近期笔记
+    all_label: 浏览全部博客
+    archives_label: 归档
+    empty_text: 暂无文章。
 ---
-
-<div class="resume-container">
-
-<!-- 个人特质 -->
-<section class="resume-section traits">
-<h2 class="section-title">🎯 个人特质</h2>
-<div class="traits-container">
-    <div class="trait-card">
-        <div class="trait-icon">💡</div>
-        <h3 class="trait-title">创新思维</h3>
-        <div class="trait-desc">善于发现问题并提出创新解决方案，具有较强的独立思考能力</div>
-    </div>
-    <div class="trait-card">
-        <div class="trait-icon">🤝</div>
-        <h3 class="trait-title">团队协作</h3>
-        <div class="trait-desc">优秀的沟通协调能力，能够与团队成员高效配合完成项目</div>
-    </div>
-    <div class="trait-card">
-        <div class="trait-icon">📚</div>
-        <h3 class="trait-title">持续学习</h3>
-        <div class="trait-desc">对新技术保持热情，主动学习前沿知识并应用于实践</div>
-    </div>
-    <div class="trait-card">
-        <div class="trait-icon">⚡</div>
-        <h3 class="trait-title">执行力强</h3>
-        <div class="trait-desc">目标导向，能够高效推进项目进度，按时交付高质量成果</div>
-    </div>
-</div>
-</section>
-
-<!-- 学习经历 -->
-<section class="resume-section education">
-<h2 class="section-title">🎓 学习经历</h2>
-<div class="timeline">
-    <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">2024.09 - 至今</div>
-        <h3 class="timeline-title">哈尔滨工业大学</h3>
-        <div class="timeline-subtitle">人工智能专业 · 本科</div>
-    </div>
-    <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">2021.09 - 2024.06</div>
-        <h3 class="timeline-title">汕头市潮阳实验学校</h3>
-        <div class="timeline-subtitle">理科方向</div>
-        <p class="award-line">信息竞赛 · 二等奖</p>
-    </div>
-    <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">2018.09 - 2021.06</div>
-        <h3 class="timeline-title">汕头市潮阳实验初中</h3>
-    </div>
-</div>
-</section>
-
-<!-- 项目经历 -->
-<section class="resume-section projects">
-<div class="resume-section-heading"><h2 class="section-title">💼 项目经历</h2><a class="resume-project-link" href="{{< relref "/page/projects" >}}">查看全部项目</a></div>
-<div class="resume-project-grid">
-    <div class="project-card">
-        <h3 class="project-title">无人机机械臂远程抓取控制</h3>
-        <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Arduino</span>
-            <span class="project-tag">舵机控制</span>
-        </div>
-        <div class="project-desc">构建地面站，远程控制机上机械臂抓取物品。</div>
-        {{< project-award "P002" >}}
-    </div>
-    <div class="project-card">
-        <h3 class="project-title">在线英文语音ai评测</h3>
-        <div class="project-tags">
-            <span class="project-tag">go</span>
-            <span class="project-tag">nginx</span>
-            <span class="project-tag">WebSocket</span>
-        </div>
-        <div class="project-desc">前后端搭建完整web，配置和部署讯飞API，实时评测用户提供的语音。</div>
-    </div>
-    <div class="project-card">
-        <h3 class="project-title">个人博客系统</h3>
-        <div class="project-tags">
-            <span class="project-tag">Hugo</span>
-            <span class="project-tag">Go</span>
-            <span class="project-tag">GitHub Pages</span>
-        </div>
-        <div class="project-desc">基于 Hugo 静态站点生成器搭建的个人博客，支持 Markdown 写作、代码高亮、暗黑模式等功能。</div>
-        <a href="https://github.com/Ceritor-Hanio/Ceritor-Hanio.github.io" class="project-link">查看项目 →</a>
-    </div>
-</div>
-</section>
-
-<!-- 技术栈 -->
-<section class="resume-section skills">
-<h2 class="section-title">🛠️ 技术栈</h2>
-<div class="skills-container">
-    <div class="skill-category">
-        <h3 class="skill-category-title">编程语言</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C</span>
-            <span class="skill-tag">C++</span>
-            <span class="skill-tag">Go</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">Java</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">机器学习与计算机视觉</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">YOLOv8</span>
-            <span class="skill-tag">OpenCV</span>
-            <span class="skill-tag">LeRobot</span>
-            <span class="skill-tag">ACT</span>
-            <span class="skill-tag">PPO</span>
-            <span class="skill-tag">行为克隆（BC）</span>
-            <span class="skill-tag">昇腾 CANN</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">机器人与仿真</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">ROS / ROS 2</span>
-            <span class="skill-tag">Gazebo</span>
-            <span class="skill-tag">PX4 / MAVROS</span>
-            <span class="skill-tag">RACER</span>
-            <span class="skill-tag">EGO-Planner</span>
-            <span class="skill-tag">Arduino</span>
-            <span class="skill-tag">SO101</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">前端技术</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Vue</span>
-            <span class="skill-tag">Next.js</span>
-            <span class="skill-tag">Tailwind CSS</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">后端与数据存储</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">WebSocket</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">Redis</span>
-            <span class="skill-tag">MinIO</span>
-        </div>
-    </div>
-    <div class="skill-category">
-        <h3 class="skill-category-title">开发与部署</h3>
-        <div class="skill-tags">
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Hugo</span>
-            <span class="skill-tag">GitHub Pages</span>
-        </div>
-    </div>
-</div>
-</section>
-
-</div>

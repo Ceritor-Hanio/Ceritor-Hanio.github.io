@@ -1,7 +1,217 @@
-<div class="about-page">
-    <header class="about-hero">
-        <h1>{{ .Title }}</h1>
-        <span aria-hidden="true">{{ partial "helper/icon" "user" }}</span>
-    </header>
-    {{ .Content }}
+{{- $profile := .Params.profile -}}
+{{- $news := .Params.news -}}
+{{- $education := .Params.education -}}
+{{- $selected := .Params.selected_projects -}}
+{{- $techStack := .Params.tech_stack -}}
+{{- $recent := .Params.recent_posts -}}
+{{- $projectsPage := .Site.GetPage "/page/projects" -}}
+{{- $blogPage := .Site.GetPage "/blog" -}}
+{{- $archivesPage := .Site.GetPage "/page/archives" -}}
+
+<div class="academic-home">
+    {{- with $profile }}
+        <header class="home-profile">
+            <div class="home-profile-main">
+                <div class="home-profile-heading">
+                    <h1 class="home-profile-name">{{ .name }}</h1>
+                    <p class="home-profile-role">{{ .role }}</p>
+                </div>
+
+                <p class="home-profile-bio">{{ .bio }}</p>
+
+                <div class="home-interest-box">
+                    <span class="home-interest-label">{{ .interest_label }}</span>
+                    <p class="home-interest-statement">{{ .interest_statement }}</p>
+                </div>
+
+                {{- with .topics }}
+                    <ul class="home-topic-list" role="list">
+                        {{- range . }}
+                            <li>{{ . }}</li>
+                        {{- end }}
+                    </ul>
+                {{- end }}
+
+                {{- with .links }}
+                    <nav class="home-quick-links" aria-label="Quick links">
+                        {{- if $projectsPage }}
+                            <a class="home-link-btn home-link-btn--primary" href="{{ $projectsPage.RelPermalink }}">{{ .projects }}</a>
+                        {{- end }}
+                        {{- if $blogPage }}
+                            <a class="home-link-btn" href="{{ $blogPage.RelPermalink }}">{{ .blog }}</a>
+                        {{- end }}
+                        {{- if $archivesPage }}
+                            <a class="home-link-btn" href="{{ $archivesPage.RelPermalink }}">{{ .archives }}</a>
+                        {{- end }}
+                        {{- with .github_url }}
+                            <a class="home-link-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.profile.links.github_label }}</a>
+                        {{- end }}
+                    </nav>
+                {{- end }}
+            </div>
+
+            {{- with $.Site.Params.sidebar.avatar }}
+                {{- $avatar := resources.Get . -}}
+                {{- if $avatar }}
+                    {{- $avatarImg := $avatar.Fill "280x280 Center" -}}
+                    <figure class="home-profile-figure">
+                        <img src="{{ $avatarImg.RelPermalink }}" width="{{ $avatarImg.Width }}" height="{{ $avatarImg.Height }}" alt="{{ $profile.name }}" loading="eager">
+                        {{- with $profile.period }}
+                            <figcaption>{{ . }}</figcaption>
+                        {{- end }}
+                    </figure>
+                {{- end }}
+            {{- end }}
+        </header>
+    {{- end }}
+
+    {{- with $news }}
+        <section class="home-section home-news" aria-labelledby="home-news-title">
+            <div class="home-section-head">
+                <h2 id="home-news-title">{{ .title }}</h2>
+            </div>
+            <ol class="home-news-list" role="list">
+                {{- range .items }}
+                    {{- $itemPage := false -}}
+                    {{- with .project -}}
+                        {{- $itemPage = $.Site.GetPage (printf "/project/%s" .) -}}
+                    {{- end -}}
+                    {{- $tagClass := "default" -}}
+                    {{- if or (eq .tag "获奖") (eq .tag "Award") -}}
+                        {{- $tagClass = "award" -}}
+                    {{- else if or (eq .tag "研究") (eq .tag "Research") -}}
+                        {{- $tagClass = "research" -}}
+                    {{- else if or (eq .tag "实验") (eq .tag "Experiment") -}}
+                        {{- $tagClass = "experiment" -}}
+                    {{- end -}}
+                    <li class="home-news-item">
+                        <time class="home-news-date">{{ .date }}</time>
+                        <span class="home-news-badge home-news-badge--{{ $tagClass }}">{{ .tag }}</span>
+                        <div class="home-news-body">
+                            <span>{{ .text }}</span>
+                            {{- if $itemPage }}
+                                <a class="home-news-link" href="{{ $itemPage.RelPermalink }}">→</a>
+                            {{- end }}
+                        </div>
+                    </li>
+                {{- end }}
+            </ol>
+        </section>
+    {{- end }}
+
+    {{- with $education }}
+        <section class="home-section home-education" aria-labelledby="home-education-title">
+            <div class="home-section-head">
+                <h2 id="home-education-title">{{ .title }}</h2>
+            </div>
+            <ol class="home-edu-list" role="list">
+                {{- range .items }}
+                    <li class="home-edu-item">
+                        <div class="home-edu-period">{{ .period }}</div>
+                        <div class="home-edu-main">
+                            <div class="home-edu-row">
+                                <h3 class="home-edu-inst">{{ .institution }}</h3>
+                                <span class="home-edu-detail">{{ .detail }}</span>
+                            </div>
+                            {{- with .award }}
+                                <p class="home-edu-award">{{ . }}</p>
+                            {{- end }}
+                        </div>
+                    </li>
+                {{- end }}
+            </ol>
+        </section>
+    {{- end }}
+
+    {{- with $selected }}
+        <section class="home-section home-projects" aria-labelledby="home-projects-title">
+            <div class="home-section-head">
+                <h2 id="home-projects-title">{{ .title }}</h2>
+                {{- if $projectsPage }}
+                    <a class="home-section-more" href="{{ $projectsPage.RelPermalink }}">{{ .all_label }} →</a>
+                {{- end }}
+            </div>
+            <div class="home-projects-grid">
+                {{- range .slugs }}
+                    {{- with $.Site.GetPage (printf "/project/%s" .) }}
+                        <article class="home-project-card">
+                            <div class="home-project-meta">
+                                {{- with .Params.project_group_label }}
+                                    <span class="home-project-group">{{ . }}</span>
+                                {{- end }}
+                                {{- with .Params.period }}
+                                    <span class="home-project-period">{{ . }}</span>
+                                {{- end }}
+                            </div>
+                            <h3 class="home-project-title">
+                                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                            </h3>
+                            {{- with .Params.summary }}
+                                <p class="home-project-summary">{{ . }}</p>
+                            {{- end }}
+                            {{- with .Params.recognition }}
+                                <p class="home-project-award">{{ . }}</p>
+                            {{- end }}
+                            {{- with .Params.stack }}
+                                <ul class="home-project-stack" role="list">
+                                    {{- range first 5 . }}
+                                        <li>{{ . }}</li>
+                                    {{- end }}
+                                </ul>
+                            {{- end }}
+                        </article>
+                    {{- end }}
+                {{- end }}
+            </div>
+        </section>
+    {{- end }}
+
+    {{- with $techStack }}
+        <section class="home-section home-stack" aria-labelledby="home-stack-title">
+            <div class="home-section-head">
+                <h2 id="home-stack-title">{{ .title }}</h2>
+            </div>
+            <div class="home-stack-groups">
+                {{- range .groups }}
+                    <div class="home-stack-group">
+                        <h3>{{ .name }}</h3>
+                        <ul class="home-stack-tags" role="list">
+                            {{- range .items }}
+                                <li>{{ . }}</li>
+                            {{- end }}
+                        </ul>
+                    </div>
+                {{- end }}
+            </div>
+        </section>
+    {{- end }}
+
+    {{- with $recent }}
+        {{- $posts := where $.Site.RegularPages "Section" "in" $.Site.Params.mainSections -}}
+        <section class="home-section home-posts" aria-labelledby="home-posts-title">
+            <div class="home-section-head">
+                <h2 id="home-posts-title">{{ .title }}</h2>
+                <div class="home-section-links">
+                    {{- if $blogPage }}
+                        <a class="home-section-more" href="{{ $blogPage.RelPermalink }}">{{ .all_label }} →</a>
+                    {{- end }}
+                    {{- if $archivesPage }}
+                        <a class="home-section-more" href="{{ $archivesPage.RelPermalink }}">{{ .archives_label }} →</a>
+                    {{- end }}
+                </div>
+            </div>
+            {{- if gt (len $posts) 0 }}
+                <ol class="home-post-list" role="list">
+                    {{- range first 5 $posts }}
+                        <li class="home-post-item">
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                        </li>
+                    {{- end }}
+                </ol>
+            {{- else }}
+                <p class="home-posts-empty">{{ .empty_text }}</p>
+            {{- end }}
+        </section>
+    {{- end }}
 </div>
